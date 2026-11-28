@@ -1,0 +1,27 @@
+{
+  "name": "csit5760-calibpass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CalibPass: NFT-based equipment calibration certificates",
+  "engines": {
+    "node": ">=22.19.0 <23"
+  },
+  "scripts": {
+    "compile": "node scripts/compile.cjs",
+    "test": "node scripts/test.cjs",
+    "demo": "node scripts/demo.cjs",
+    "hash": "node scripts/hash.cjs",
+    "audit:contracts": "node scripts/audit.cjs && node scripts/interpret-audit.cjs",
+    "status": "node scripts/status.cjs",
+    "wallet": "node deployment/wallet-server.cjs",
+    "verify": "node deployment/verify.cjs",
+    "import:evidence": "node deployment/import-evidence.cjs",
+    "inspect": "node deployment/read.cjs"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "ethers": "6.13.4",
+    "ganache": "7.9.2",
+    "solc": "0.8.26"
+  }
+}

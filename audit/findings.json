@@ -1,0 +1,2556 @@
+{
+  "scope": "Production CalibPass and imported dependencies; fixtures excluded from Slither build.",
+  "slitherSha256": "c7f8a7e7205b87fdfea94ec153cb5af5a2d7cea65be9f28d1b916d0f27e97032",
+  "build": {
+    "compiler": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200,
+        "details": {
+          "yul": false
+        }
+      },
+      "viaIR": false,
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "metadata",
+            "evm.bytecode",
+            "evm.deployedBytecode"
+          ],
+          "": [
+            "ast"
+          ]
+        }
+      }
+    },
+    "runtimeBytes": 7290,
+    "buildScriptSha256": "d21826d34fa90dcb8816360dd85eef4678518f4c6ba3c4fc064d40ad4cdc5ee7",
+    "bytecodeSha256": "9921bc627903a82f084a758476ddd369f511c403ef8697670093eed6cfeb166e",
+    "runtimeSha256": "aac3c7d9f7947ad41e8c786d953f8f30ba6f089d9a92fb550a5dd74a2d9a3178",
+    "sources": {
+      "contracts/CalibPass.sol": "2174151e536e9da47c19c7d2efaece92ecaec0c255f725817e303071a8314232",
+      "@openzeppelin/contracts/token/ERC721/ERC721.sol": "330a87f2bf94083df8ddd341735d712866455042aaca58d33ee1799773e1cae1",
+      "@openzeppelin/contracts/token/ERC721/IERC721.sol": "ff0eb9902bf0ac099205615fac90eacf34fae637571b05aab3ea35dea53d5f17",
+      "@openzeppelin/contracts/utils/introspection/IERC165.sol": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca",
+      "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "33223782ea652dca413702ce92f9f59d91d758a035065b24bbedb7dc60c63a78",
+      "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol": "f2041b1685dcf0cf6b968d9b8454e5a46068b1df5ab0e82ba0b269fa2f3099a8",
+      "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "eafee3ffdc7cb2fba4bf6bd16fb28f8e5b4679742e81c2ad42a1b1df5c179feb",
+      "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b",
+      "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+      "@openzeppelin/contracts/utils/Strings.sol": "2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3",
+      "@openzeppelin/contracts/utils/math/Math.sol": "92fee281fd46a1b058b190cf21d6b1a528f0433a907850ae1c9bcf36c5c0cd98",
+      "@openzeppelin/contracts/utils/Panic.sol": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec",
+      "@openzeppelin/contracts/utils/math/SafeCast.sol": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9",
+      "@openzeppelin/contracts/utils/math/SignedMath.sol": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7",
+      "@openzeppelin/contracts/utils/introspection/ERC165.sol": "61a2b12c96857aaa35f48aeda67a4281637a42494c0b3795be0ae976aa7b3793",
+      "@openzeppelin/contracts/access/AccessControl.sol": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "@openzeppelin/contracts/access/IAccessControl.sol": "140304b7e99d517c57a13f391dfd3b550ca633a507f7b2af130f391b6cd89cc5",
+      "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+      "contracts/interfaces/IERC5192.sol": "7fe1bd91f0c834068ba24d46aba171cda52d08444054a0d51d4bd26cb6c233c5"
+    }
+  },
+  "findings": [
+    {
+      "id": "ST01",
+      "detector": "incorrect-exp",
+      "severity": "High",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "inverse = (3 * denominator) ^ 2",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            257
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) has bitwise-xor operator ^ instead of the exponentiation operator **: \n\t - inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)\n",
+      "disposition": "Reviewed upstream false positive",
+      "explanation": "The XOR in OpenZeppelin Math.mulDiv seeds a modular inverse; it is intentional, not exponentiation. The certificate application does not call mulDiv. Keep upstream source unchanged.",
+      "validation": "T07, T19, T37–T41; source inspection"
+    },
+    {
+      "id": "ST02",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            265
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#265)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST03",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            261
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#261)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST04",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            264
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#264)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST05",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            266
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#266)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST06",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "invMod",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361
+          ]
+        },
+        {
+          "name": "quotient = gcd / remainder",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            337
+          ]
+        },
+        {
+          "name": "(gcd,remainder) = (remainder,gcd - remainder * quotient)",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346
+          ]
+        }
+      ],
+      "description": "Math.invMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#315-361) performs a multiplication on the result of a division:\n\t- quotient = gcd / remainder (node_modules/@openzeppelin/contracts/utils/math/Math.sol#337)\n\t- (gcd,remainder) = (remainder,gcd - remainder * quotient) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#339-346)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST07",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            262
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#262)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST08",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse = (3 * denominator) ^ 2",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            257
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse = (3 * denominator) ^ 2 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#257)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST09",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "denominator = denominator / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            242
+          ]
+        },
+        {
+          "name": "inverse *= 2 - denominator * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            263
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242)\n\t- inverse *= 2 - denominator * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#263)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST10",
+      "detector": "divide-before-multiply",
+      "severity": "Medium",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "low = low / twos",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            245
+          ]
+        },
+        {
+          "name": "result = low * inverse",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            272
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) performs a multiplication on the result of a division:\n\t- low = low / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#245)\n\t- result = low * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#272)\n",
+      "disposition": "Reviewed upstream algorithm",
+      "explanation": "The flagged operations are in exact modular-division / Euclidean algorithms in unmodified Math.sol, not certificate balance/price calculations. CalibPass introduces no such arithmetic.",
+      "validation": "Pinned upstream source inspection; full application suite"
+    },
+    {
+      "id": "ST11",
+      "detector": "timestamp",
+      "severity": "Low",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "status",
+          "file": "contracts/CalibPass.sol",
+          "lines": [
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97
+          ]
+        },
+        {
+          "name": "block.timestamp >= certificate.validUntil",
+          "file": "contracts/CalibPass.sol",
+          "lines": [
+            95
+          ]
+        }
+      ],
+      "description": "CalibPass.status(uint256) (contracts/CalibPass.sol#91-97) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp >= certificate.validUntil (contracts/CalibPass.sol#95)\n",
+      "disposition": "Accepted project timing limitation",
+      "explanation": "Expiry and future-expiry validation intentionally use block time. Revocation takes precedence; boundary tests verify the inequalities. Inclusion delays and coarse wall-clock precision remain.",
+      "validation": "T13–T15, T21–T23, T29"
+    },
+    {
+      "id": "ST12",
+      "detector": "timestamp",
+      "severity": "Low",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "issue",
+          "file": "contracts/CalibPass.sol",
+          "lines": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "name": "validUntil <= block.timestamp",
+          "file": "contracts/CalibPass.sol",
+          "lines": [
+            59
+          ]
+        }
+      ],
+      "description": "CalibPass.issue(address,bytes32,bytes32,uint256) (contracts/CalibPass.sol#54-69) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- validUntil <= block.timestamp (contracts/CalibPass.sol#59)\n",
+      "disposition": "Accepted project timing limitation",
+      "explanation": "Expiry and future-expiry validation intentionally use block time. Revocation takes precedence; boundary tests verify the inequalities. Inclusion delays and coarse wall-clock precision remain.",
+      "validation": "T13–T15, T21–T23, T29"
+    },
+    {
+      "id": "ST13",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "toUint",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+          "lines": [
+            1157,
+            1158,
+            1159,
+            1160,
+            1161
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+          "lines": [
+            1158,
+            1159,
+            1160
+          ]
+        }
+      ],
+      "description": "SafeCast.toUint(bool) (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1158-1160)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST14",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "escapeJSON",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471,
+            472,
+            473,
+            474,
+            475,
+            476
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            470,
+            471,
+            472,
+            473
+          ]
+        }
+      ],
+      "description": "Strings.escapeJSON(string) (node_modules/@openzeppelin/contracts/utils/Strings.sol#446-476) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#470-473)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST15",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "checkOnERC721Received",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+          "lines": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+          "lines": [
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "description": "ERC721Utils.checkOnERC721Received(address,address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol#25-49) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol#43-45)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST16",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "tryModExp",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470
+          ]
+        }
+      ],
+      "description": "Math.tryModExp(bytes,bytes,bytes) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#449-471) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#461-470)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST17",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "mulDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            204,
+            205,
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219,
+            220,
+            221,
+            222,
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237,
+            238,
+            239,
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            265,
+            266,
+            267,
+            268,
+            269,
+            270,
+            271,
+            272,
+            273,
+            274,
+            275
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            227,
+            228,
+            229,
+            230,
+            231,
+            232,
+            233,
+            234
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            240,
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249
+          ]
+        }
+      ],
+      "description": "Math.mulDiv(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#204-275) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#227-234)\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#240-249)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST18",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "panic",
+          "file": "node_modules/@openzeppelin/contracts/utils/Panic.sol",
+          "lines": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Panic.sol",
+          "lines": [
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
+      "description": "Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Panic.sol#51-55)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST19",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "toChecksumHexString",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            116,
+            117,
+            118
+          ]
+        }
+      ],
+      "description": "Strings.toChecksumHexString(address) (node_modules/@openzeppelin/contracts/utils/Strings.sol#111-129) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#116-118)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST20",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "toString",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            50,
+            51,
+            52
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            55,
+            56,
+            57
+          ]
+        }
+      ],
+      "description": "Strings.toString(uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#45-63) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#50-52)\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#55-57)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST21",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "mul512",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "description": "Math.mul512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#41-45)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST22",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "_unsafeReadBytesOffset",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            484,
+            485,
+            486,
+            487,
+            488,
+            489
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            486,
+            487,
+            488
+          ]
+        }
+      ],
+      "description": "Strings._unsafeReadBytesOffset(bytes,uint256) (node_modules/@openzeppelin/contracts/utils/Strings.sol#484-489) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Strings.sol#486-488)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST23",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "log2",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            612,
+            613,
+            614,
+            615,
+            616,
+            617,
+            618,
+            619,
+            620,
+            621,
+            622,
+            623,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            631,
+            632,
+            633,
+            634,
+            635,
+            636,
+            637,
+            638,
+            639,
+            640,
+            641,
+            642,
+            643,
+            644,
+            645,
+            646,
+            647,
+            648,
+            649,
+            650,
+            651
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            648,
+            649,
+            650
+          ]
+        }
+      ],
+      "description": "Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#648-650)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST24",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "tryMul",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            76,
+            77,
+            78,
+            79,
+            80
+          ]
+        }
+      ],
+      "description": "Math.tryMul(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#76-80)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST25",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "tryMod",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            105,
+            106,
+            107,
+            108
+          ]
+        }
+      ],
+      "description": "Math.tryMod(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#105-108)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST26",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "tryModExp",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432,
+            433
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432
+          ]
+        }
+      ],
+      "description": "Math.tryModExp(uint256,uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#409-433) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#411-432)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST27",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "tryDiv",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            92,
+            93,
+            94,
+            95
+          ]
+        }
+      ],
+      "description": "Math.tryDiv(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#92-95)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST28",
+      "detector": "assembly",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "add512",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "name": "",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ],
+      "description": "Math.add512(uint256,uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly\n\t- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#26-29)\n",
+      "disposition": "Reviewed upstream implementation",
+      "explanation": "Assembly is inside imported OpenZeppelin utilities. CalibPass adds no inline assembly. Keep upstream code unchanged; receiver error bubbling and token state are exercised. This is not a proof of all upstream assembly.",
+      "validation": "T07–T08, T37–T41; source inspection"
+    },
+    {
+      "id": "ST29",
+      "detector": "pragma",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/access/AccessControl.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Context.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Panic.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.8.4",
+          "file": "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.8.4",
+          "file": "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "name": ">=0.6.2",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.6.2",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.5.0",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.4.16",
+          "file": "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "0.8.26",
+          "file": "contracts/CalibPass.sol",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "name": "0.8.26",
+          "file": "contracts/interfaces/IERC5192.sol",
+          "lines": [
+            2
+          ]
+        }
+      ],
+      "description": "6 different versions of Solidity are used:\n\t- Version constraint ^0.8.20 is used by:\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)\n\t\t-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)\n\t- Version constraint >=0.8.4 is used by:\n\t\t->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)\n\t\t->=0.8.4 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)\n\t- Version constraint >=0.6.2 is used by:\n\t\t->=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)\n\t\t->=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)\n\t- Version constraint >=0.5.0 is used by:\n\t\t->=0.5.0 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)\n\t- Version constraint >=0.4.16 is used by:\n\t\t->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)\n\t- Version constraint 0.8.26 is used by:\n\t\t-0.8.26 (contracts/CalibPass.sol#2)\n\t\t-0.8.26 (contracts/interfaces/IERC5192.sol#2)\n",
+      "disposition": "Not a mixed compiler build",
+      "explanation": "Dependencies have compatible ranges; application/interface use exact 0.8.26. One pinned compiler and embedded Standard JSON are used.",
+      "validation": "Build-info compiler/source fingerprints"
+    },
+    {
+      "id": "ST30",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_setRoleAdmin",
+          "file": "node_modules/@openzeppelin/contracts/access/AccessControl.sol",
+          "lines": [
+            168,
+            169,
+            170,
+            171,
+            172
+          ]
+        }
+      ],
+      "description": "AccessControl._setRoleAdmin(bytes32,bytes32) (node_modules/@openzeppelin/contracts/access/AccessControl.sol#168-172) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST31",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_contextSuffixLength",
+          "file": "node_modules/@openzeppelin/contracts/utils/Context.sol",
+          "lines": [
+            25,
+            26,
+            27
+          ]
+        }
+      ],
+      "description": "Context._contextSuffixLength() (node_modules/@openzeppelin/contracts/utils/Context.sol#25-27) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST32",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_safeTransfer",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            360,
+            361,
+            362,
+            363
+          ]
+        }
+      ],
+      "description": "ERC721._safeTransfer(address,address,uint256,bytes) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#360-363) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST33",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_transfer",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331
+          ]
+        }
+      ],
+      "description": "ERC721._transfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#321-331) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST34",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_burn",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            303,
+            304,
+            305,
+            306,
+            307,
+            308
+          ]
+        }
+      ],
+      "description": "ERC721._burn(uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#303-308) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST35",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_msgData",
+          "file": "node_modules/@openzeppelin/contracts/utils/Context.sol",
+          "lines": [
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "description": "Context._msgData() (node_modules/@openzeppelin/contracts/utils/Context.sol#21-23) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST36",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_safeTransfer",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            352,
+            353,
+            354
+          ]
+        }
+      ],
+      "description": "ERC721._safeTransfer(address,address,uint256) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#352-354) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST37",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_reentrancyGuardEntered",
+          "file": "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+          "lines": [
+            84,
+            85,
+            86
+          ]
+        }
+      ],
+      "description": "ReentrancyGuard._reentrancyGuardEntered() (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#84-86) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST38",
+      "detector": "dead-code",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "_increaseBalance",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            199,
+            200,
+            201,
+            202,
+            203
+          ]
+        }
+      ],
+      "description": "ERC721._increaseBalance(address,uint128) (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#199-203) is never used and should be removed\n",
+      "disposition": "Benign inherited helper",
+      "explanation": "Unused internal upstream helpers expose no extra public operation; optimizer can omit unreachable code. No public burn/unlock exists, and the common hook rejects existing-token updates.",
+      "validation": "T31–T36; ABI/source inspection"
+    },
+    {
+      "id": "ST39",
+      "detector": "solc-version",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/access/AccessControl.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Context.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Panic.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/Strings.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol",
+          "lines": [
+            5
+          ]
+        },
+        {
+          "name": "^0.8.20",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "description": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Strings.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)\n\t- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SignedMath.sol#4)\n",
+      "disposition": "Range warning; manual advisory review required",
+      "explanation": "Broad upstream pragma ranges include old affected versions. Actual compiler is pinned. Newer advisories were separately reviewed; Yul optimization is disabled (M01). No blanket compiler-safety claim is made.",
+      "validation": "M01; compiler-conditions review; full retest"
+    },
+    {
+      "id": "ST40",
+      "detector": "solc-version",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": ">=0.5.0",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "description": "Version constraint >=0.5.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor\n\t- IncorrectEventSignatureInLibraries\n\t- ABIEncoderV2PackedStorage.\nIt is used by:\n\t- >=0.5.0 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol#4)\n",
+      "disposition": "Range warning; manual advisory review required",
+      "explanation": "Broad upstream pragma ranges include old affected versions. Actual compiler is pinned. Newer advisories were separately reviewed; Yul optimization is disabled (M01). No blanket compiler-safety claim is made.",
+      "validation": "M01; compiler-conditions review; full retest"
+    },
+    {
+      "id": "ST41",
+      "detector": "solc-version",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": ">=0.8.4",
+          "file": "node_modules/@openzeppelin/contracts/access/IAccessControl.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.8.4",
+          "file": "node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "description": "Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables.\nIt is used by:\n\t- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)\n\t- >=0.8.4 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)\n",
+      "disposition": "Range warning; manual advisory review required",
+      "explanation": "Broad upstream pragma ranges include old affected versions. Actual compiler is pinned. Newer advisories were separately reviewed; Yul optimization is disabled (M01). No blanket compiler-safety claim is made.",
+      "validation": "M01; compiler-conditions review; full retest"
+    },
+    {
+      "id": "ST42",
+      "detector": "solc-version",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": ">=0.6.2",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol",
+          "lines": [
+            4
+          ]
+        },
+        {
+          "name": ">=0.6.2",
+          "file": "node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "description": "Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- MissingEscapingInFormatting\n\t- ArraySliceDynamicallyEncodedBaseType\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow.\nIt is used by:\n\t- >=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol#4)\n\t- >=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)\n",
+      "disposition": "Range warning; manual advisory review required",
+      "explanation": "Broad upstream pragma ranges include old affected versions. Actual compiler is pinned. Newer advisories were separately reviewed; Yul optimization is disabled (M01). No blanket compiler-safety claim is made.",
+      "validation": "M01; compiler-conditions review; full retest"
+    },
+    {
+      "id": "ST43",
+      "detector": "solc-version",
+      "severity": "Informational",
+      "confidence": "High",
+      "affected": [
+        {
+          "name": ">=0.4.16",
+          "file": "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol",
+          "lines": [
+            4
+          ]
+        }
+      ],
+      "description": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector.\nIt is used by:\n\t- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)\n",
+      "disposition": "Range warning; manual advisory review required",
+      "explanation": "Broad upstream pragma ranges include old affected versions. Actual compiler is pinned. Newer advisories were separately reviewed; Yul optimization is disabled (M01). No blanket compiler-safety claim is made.",
+      "validation": "M01; compiler-conditions review; full retest"
+    },
+    {
+      "id": "ST44",
+      "detector": "too-many-digits",
+      "severity": "Informational",
+      "confidence": "Medium",
+      "affected": [
+        {
+          "name": "log2",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            612,
+            613,
+            614,
+            615,
+            616,
+            617,
+            618,
+            619,
+            620,
+            621,
+            622,
+            623,
+            624,
+            625,
+            626,
+            627,
+            628,
+            629,
+            630,
+            631,
+            632,
+            633,
+            634,
+            635,
+            636,
+            637,
+            638,
+            639,
+            640,
+            641,
+            642,
+            643,
+            644,
+            645,
+            646,
+            647,
+            648,
+            649,
+            650,
+            651
+          ]
+        },
+        {
+          "name": "r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000)",
+          "file": "node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+          "lines": [
+            649
+          ]
+        }
+      ],
+      "description": "Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#612-651) uses literals with too many digits:\n\t- r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#649)\n",
+      "disposition": "Intentional upstream lookup constant",
+      "explanation": "The long literal is a compact lookup table in OpenZeppelin Math.log2, not an application amount or deadline typo. Keep upstream code unchanged.",
+      "validation": "Pinned Math.sol source inspection"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "T01": {
+    "preconditions": "Fresh contract deployed with administrator A; the recipient holds no NFTs.",
+    "steps": "Query A’s admin and issuer roles, nextTokenId, recipient balance, name, and symbol.",
+    "actual": "A held the admin role but not the issuer role. nextTokenId was 1, the recipient balance was 0, and token metadata was CalibPass Calibration Certificate / CALIB."
+  },
+  "T02": {
+    "preconditions": "An administrator signer can deploy the compiled contract.",
+    "steps": "Deploy with the zero address as the constructor argument.",
+    "actual": "The constructor returned InvalidAdmin."
+  },
+  "T03": {
+    "preconditions": "The deployed contract has an ERC-721 and ERC-5192 interface.",
+    "steps": "Query the five supported interface IDs, 0xffffffff, and 0x00000000.",
+    "actual": "ERC-165, ERC-721, ERC-721 metadata, AccessControl, and ERC-5192 returned true. Both unsupported values returned false."
+  },
+  "T04": {
+    "preconditions": "A manages the issuer role; the outsider initially has no issuer role.",
+    "steps": "A grants and then revokes the outsider’s issuer role; inspect both receipts and query membership.",
+    "actual": "RoleGranted identified the requested account, role, and A. RoleRevoked identified the account, and the final membership check was false."
+  },
+  "T05": {
+    "preconditions": "Issuer J has the issuer role; the outsider lacks role administration permission.",
+    "steps": "Call grantRole and revokeRole from the outsider account for J.",
+    "actual": "Both transactions reverted with AccessControlUnauthorizedAccount (receipt status 0), and tested state was unchanged."
+  },
+  "T06": {
+    "preconditions": "A holds role administration permission.",
+    "steps": "A calls grantRole for the issuer role with the zero address.",
+    "actual": "InvalidRoleAccount; receipt status 0 and the recorded state snapshot was unchanged."
+  },
+  "T07": {
+    "preconditions": "Issuer I is authorized; the recipient has no certificate in a fresh deployment.",
+    "steps": "Issue one certificate with the fixture hashes and deadline now + 3600 seconds; query its owner, record, key, and status.",
+    "actual": "Token 1 was locked and Valid. The recipient owned it and had balance 1; nextTokenId was 2. Issuer, hashes, receipt block time, expiry, and used key matched the fixture."
+  },
+  "T08": {
+    "preconditions": "Issuer I can mint to the recipient.",
+    "steps": "Issue a certificate and decode the Transfer, Issued, and Locked logs.",
+    "actual": "Each event occurred once. Transfer was from zero to the recipient; the issuer and hashes matched, Locked named the minted ID, and Issued had four topics including the signature."
+  },
+  "T09": {
+    "preconditions": "A has only the admin role; the outsider has no issuer role.",
+    "steps": "Submit valid issue inputs from A and from the outsider.",
+    "actual": "Both calls reverted with AccessControlUnauthorizedAccount (status 0). The tested record, roles, token counter, and balances matched their initial snapshot."
+  },
+  "T10": {
+    "preconditions": "Issuer I is authorized; hashes and deadline are valid.",
+    "steps": "Call issue with the zero recipient address.",
+    "actual": "InvalidRecipient; receipt status 0 and the recorded state snapshot was unchanged."
+  },
+  "T11": {
+    "preconditions": "Issuer I is authorized; hashes and deadline are valid.",
+    "steps": "Call issue with CalibPass itself as the recipient.",
+    "actual": "InvalidRecipient; receipt status 0 and the recorded state snapshot was unchanged."
+  },
+  "T12": {
+    "preconditions": "Issuer I, a usable recipient, and a future deadline are available.",
+    "steps": "Issue with a zero equipment hash, then with a zero report hash.",
+    "actual": "Both calls reverted with InvalidHash (status 0); the recorded state snapshot was unchanged."
+  },
+  "T13": {
+    "preconditions": "Issuer I and nonzero hashes are available; current block time is t.",
+    "steps": "Submit deadlines 0, t−1, and t with otherwise valid inputs.",
+    "actual": "All three calls reverted with InvalidExpiry (status 0), with no change in the recorded state snapshot."
+  },
+  "T14": {
+    "preconditions": "Issuer I can mint; the clock can be controlled at block time t.",
+    "steps": "Issue with deadline t+1 second; query immediately and at t+1.",
+    "actual": "The token was Valid after issuance and Expired at t+1."
+  },
+  "T15": {
+    "preconditions": "Issuer I and valid evidence are available.",
+    "steps": "Use 2^256−1 as validUntil, then inspect the stored timestamp and status.",
+    "actual": "The full maximum uint256 value was stored and status was Valid."
+  },
+  "T16": {
+    "preconditions": "Issuer I has already issued a certificate using both fixture hashes.",
+    "steps": "Repeat the same hash pair from I with a changed recipient and deadline.",
+    "actual": "DuplicateCertificate; receipt status 0 and the original record and recipient balances remained unchanged."
+  },
+  "T17": {
+    "preconditions": "The recipient holds token 1 for the first report.",
+    "steps": "Issue a second certificate for the same equipment with a distinct report hash.",
+    "actual": "The new ID was 2 and the recipient balance was 2. Every stored field of token 1 matched its pre-renewal record."
+  },
+  "T18": {
+    "preconditions": "Both I and J have issuer rights; the first certificate uses BAL-001.",
+    "steps": "Issue again with BAL-002; issue the original hash pair under J.",
+    "actual": "The three IDs were 1, 2, and 3. The third record named J, showing that issuer and equipment contribute to distinct keys."
+  },
+  "T19": {
+    "preconditions": "A valid certificate records both fixture hashes.",
+    "steps": "Verify the matching pair, then substitute zero or a different value for each hash in turn.",
+    "actual": "The matching pair returned true; all four mismatching pairs returned false."
+  },
+  "T20": {
+    "preconditions": "The collection is empty and IDs 0, 1, and 2^256−1 are absent.",
+    "steps": "Use each ID for getCertificate, status, locked, ownerOf, tokenURI, and verify.",
+    "actual": "All 18 read calls reverted with ERC721NonexistentToken. The recorded state snapshot stayed the same."
+  },
+  "T21": {
+    "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+    "steps": "Set the block time to d−1 and read status, verify, owner, lock, and report hash.",
+    "actual": "Status was Valid and verify returned true. The original recipient, locked flag, and report hash matched."
+  },
+  "T22": {
+    "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+    "steps": "Set the block time to d and read status, verify, owner, lock, and report hash.",
+    "actual": "Status was Expired and verify returned false. The original recipient, locked flag, and report hash matched."
+  },
+  "T23": {
+    "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+    "steps": "Set the block time to d+1 and read status, verify, owner, lock, and report hash.",
+    "actual": "Status was Expired and verify returned false. The original recipient, locked flag, and report hash matched."
+  },
+  "T24": {
+    "preconditions": "Issuer I minted a valid token and retains the issuer role.",
+    "steps": "I revokes the token; inspect Revoked, status, verification, balance, and record fields.",
+    "actual": "Revoked named the token and I; status was Revoked and verify returned false. The recipient’s balance was 1 and the other certificate fields matched the original."
+  },
+  "T25": {
+    "preconditions": "Two issuers I and J can each mint a certificate; A is administrator.",
+    "steps": "Mint once under each issuer and revoke each resulting certificate from A.",
+    "actual": "Both transactions succeeded and each certificate read as Revoked."
+  },
+  "T26": {
+    "preconditions": "Issuer I minted a token; J, the recipient, and an outsider have no authority over it.",
+    "steps": "Attempt revocation from J, then from the recipient and outsider.",
+    "actual": "All three calls reverted with UnauthorizedRevocation (status 0), and the recorded snapshots matched."
+  },
+  "T27": {
+    "preconditions": "Issuer I has already revoked the token.",
+    "steps": "Repeat revoke as I and then as A.",
+    "actual": "Both calls reverted with AlreadyRevoked (status 0); neither changed the record or balances."
+  },
+  "T28": {
+    "preconditions": "Token is valid and was issued by I; A can modify roles.",
+    "steps": "A removes I’s role, verify the token, attempt mint and revoke from I, then revoke from A.",
+    "actual": "Matching evidence gave true after role removal; I’s mint and revoke reverted with AccessControlUnauthorizedAccount and UnauthorizedRevocation. A’s revocation set status to Revoked."
+  },
+  "T29": {
+    "preconditions": "Certificate has reached its expiry deadline; I retains the issuer role.",
+    "steps": "Read its status at d, revoke from I, then read again at d+1.",
+    "actual": "Status read Expired at d and Revoked at d+1, confirming revocation takes precedence."
+  },
+  "T30": {
+    "preconditions": "I has already minted the relevant hash pair; the clock is controllable.",
+    "steps": "Try the same hash pair after expiry, revoke the token, and retry again.",
+    "actual": "Both attempts reverted with DuplicateCertificate (status 0), and the tested snapshots were unchanged."
+  },
+  "T31": {
+    "preconditions": "Issued, locked NFT is owned by the recipient.",
+    "steps": "Use transferFrom from the owner to the outsider.",
+    "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged."
+  },
+  "T32": {
+    "preconditions": "Issued, locked NFT is owned by the recipient.",
+    "steps": "Use the three-argument safeTransferFrom from the owner to the outsider.",
+    "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged."
+  },
+  "T33": {
+    "preconditions": "Issued, locked NFT is owned by the recipient.",
+    "steps": "Use the four-argument safeTransferFrom with payload 0x1234.",
+    "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged."
+  },
+  "T34": {
+    "preconditions": "Recipient holds a locked NFT and can assign a per-token approval.",
+    "steps": "Approve the operator, query getApproved, then transfer as the approved operator.",
+    "actual": "Approval emitted and getApproved returned the operator. Transfer reverted with TokenLocked (status 0), preserving ownership."
+  },
+  "T35": {
+    "preconditions": "Recipient holds a locked NFT and can approve an operator for all tokens.",
+    "steps": "Set operator approval, query isApprovedForAll, then safe-transfer as that operator.",
+    "actual": "ApprovalForAll emitted and the approval query returned true. Transfer reverted with TokenLocked (status 0), preserving ownership."
+  },
+  "T36": {
+    "preconditions": "Recipient owns a locked certificate with a controlled deadline.",
+    "steps": "Try transfers to self or zero, then transfers to another account after expiry and after revocation.",
+    "actual": "Self, expired, and revoked transfers reverted with TokenLocked. The zero recipient reverted with ERC721InvalidReceiver. All receipt statuses were 0."
+  },
+  "T37": {
+    "preconditions": "An accepting receiver can inspect state inside its safe-mint callback.",
+    "steps": "Mint to the accepting receiver; read its observations and ownerOf.",
+    "actual": "The receiver observed itself as owner, I as issuer, and locked=true. The recorded owner also matched the receiver."
+  },
+  "T38": {
+    "preconditions": "A recipient contract lacks ERC721Receiver support.",
+    "steps": "Try to mint to the contract; check the used-key flag and NFT balance after rejection.",
+    "actual": "ERC721InvalidReceiver with receipt status 0. The key remained unused, balance remained 0, and the state snapshot matched."
+  },
+  "T39": {
+    "preconditions": "A receiver is initially configured to reject the mint.",
+    "steps": "Attempt mint, configure the receiver to accept, and retry from I with the same evidence.",
+    "actual": "The first mint reverted with ERC721InvalidReceiver (status 0). The successful retry used ID 1 and receiver balance was 1."
+  },
+  "T40": {
+    "preconditions": "The receiver is authorized as an issuer and attempts callbacks during mint.",
+    "steps": "Execute issuance through the receiver and inspect both callback results and final state.",
+    "actual": "Both nested calls failed with ReentrancyGuardReentrantCall. The successful outer issuance left one Valid token, balance 1, and nextTokenId 2."
+  },
+  "T41": {
+    "preconditions": "An authorized receiver lets a rejected callback propagate to the mint.",
+    "steps": "Attempt issuance through the receiver; inspect the counter, evidence key, balance, and a later mint.",
+    "actual": "The receipt had status 0, nextTokenId was 1, the key was unused, and receiver balance was 0. A separate issuer then minted ID 1."
+  },
+  "T42": {
+    "preconditions": "A and I have test Ether; no NFT has been minted yet.",
+    "steps": "Send 1 wei directly and attach 1 wei to an issue call.",
+    "actual": "Both receipts had status 0. The contract Ether balance was 0 and nextTokenId remained 1."
+  },
+  "T43": {
+    "preconditions": "I has an issuer role and has issued a valid certificate.",
+    "steps": "I renounces the role and attempts revoke. A restores the role and I retries.",
+    "actual": "The first revoke returned UnauthorizedRevocation and the certificate stayed Valid. After reauthorization, I’s revoke succeeded and status was Revoked."
+  },
+  "T44": {
+    "preconditions": "No certificate exists and token ID 1 is unissued.",
+    "steps": "Attempt revoke and transferFrom for token 1.",
+    "actual": "Both calls reverted with ERC721NonexistentToken (status 0), with no new records or tokens."
+  },
+  "T45": {
+    "preconditions": "I and J can mint independently to two distinct recipients.",
+    "steps": "Mint both certificates and revoke I’s certificate; verify J’s certificate and query both balances.",
+    "actual": "J’s status was Valid and verification returned true. Each recipient still held one NFT."
+  },
+  "T46": {
+    "preconditions": "Hash helper is loaded; use fixed synthetic bytes.",
+    "steps": "Normalize and hash the lower-case, space-padded equipment ID and its canonical form.",
+    "actual": "Normalization returned BAL-001. Both evidence objects matched exactly."
+  },
+  "T47": {
+    "preconditions": "Hash helper is loaded with the documented ASCII identifier policy.",
+    "steps": "Normalize empty/blank text, two forms of embedded whitespace, two non-ASCII strings, and a leading hyphen.",
+    "actual": "All seven rejected inputs threw errors."
+  },
+  "T48": {
+    "preconditions": "Hash helper is loaded with the 64-character identifier limit.",
+    "steps": "Normalize strings of 64 and 65 lowercase ASCII letters.",
+    "actual": "64 letters normalized to uppercase. The 65-character string threw."
+  },
+  "T49": {
+    "preconditions": "Use the exact bytes REPORT with a trailing LF and an independent Node SHA-256 implementation.",
+    "steps": "Compare the reported digest with Node SHA-256, a CRLF variant, and Keccak-256.",
+    "actual": "The reported hash matched independent SHA-256. The CRLF hash and Keccak-256 digest both differed."
+  },
+  "T50": {
+    "preconditions": "Loopback deployment helper is running and serves the compiled public artifact.",
+    "steps": "GET the home and artifact routes; request four disallowed paths, an invalid Host or Origin, and a POST.",
+    "actual": "Home and artifact gave 200; home declared CSP frame-ancestors none. Four routes gave 404, Host/Origin gave 403, and POST gave 405."
+  },
+  "T51": {
+    "preconditions": "Provider is attached to local Ganache chain 1337.",
+    "steps": "Run the public Sepolia-network validation on this provider.",
+    "actual": "Validation rejected the provider with the Only Sepolia message."
+  },
+  "T52": {
+    "preconditions": "Mock provider reports chain ID 11155111 but a zero genesis hash.",
+    "steps": "Run public-network validation against the mock.",
+    "actual": "Validation rejected the provider because its genesis is not canonical Sepolia."
+  }
+}

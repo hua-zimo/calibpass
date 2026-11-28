@@ -1,0 +1,95 @@
+{
+  "address": "0x31921A27D97B58E0EC7d9acfF4c128006681c8FF",
+  "chainId": 11155111,
+  "validatedAt": "2026-11-22T14:19:59.423Z",
+  "complete": true,
+  "checks": {
+    "issuerGranted": true,
+    "positiveVerification": true,
+    "negativeVerification": true,
+    "revocation": true
+  },
+  "certificates": [
+    {
+      "tokenId": "1",
+      "matchingAtIssue": true,
+      "alteredAtIssue": false,
+      "revoked": true
+    }
+  ],
+  "receipts": [
+    {
+      "transactionHash": "0x9376fcc557c5d3c52a1a5f624c4dba29a2e7f90ad03e2b1d0251b45e2d50d0a8",
+      "blockNumber": 12189066,
+      "blockHash": "0x14dcb26fc2079663fe2298799dedec2d1b401322b5662e514086872bb1ea1cfa",
+      "from": "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+      "operation": "grantRole",
+      "gasUsed": "133801",
+      "status": 1,
+      "events": [
+        {
+          "name": "RoleGranted",
+          "args": [
+            "0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046"
+          ]
+        }
+      ]
+    },
+    {
+      "transactionHash": "0x4fcc06eeef2cf0907365b38e2478a105bfb67b288d6f0a6173a35e6803695fa1",
+      "blockNumber": 12189068,
+      "blockHash": "0xf36f257dda35c03d34f22c249368fe056d7e4dfc5be7a7721e27d7c275e53e21",
+      "from": "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+      "operation": "issue",
+      "gasUsed": "926136",
+      "status": 1,
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0x0000000000000000000000000000000000000000",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+            "1"
+          ]
+        },
+        {
+          "name": "Issued",
+          "args": [
+            "1",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+            "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+            "0x2594a6d411921d321bfdd34402baf5eceb7e579ef8dbecfd4c4597c8c93b7d11",
+            "1795440792"
+          ]
+        },
+        {
+          "name": "Locked",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "transactionHash": "0xeee1fb56df6a594e1bb6408b3204dceae52c15cf07fe40688d693ce54ef9d61e",
+      "blockNumber": 12189276,
+      "blockHash": "0x5129015253e5415072a757086e30e20b95765f8e54a97ea71a81f51c318ce8dc",
+      "from": "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046",
+      "operation": "revoke",
+      "gasUsed": "134466",
+      "status": 1,
+      "events": [
+        {
+          "name": "Revoked",
+          "args": [
+            "1",
+            "0xCfd09c9115B76d96D13cE9F07aBaE7CfCfe1F046"
+          ]
+        }
+      ]
+    }
+  ]
+}

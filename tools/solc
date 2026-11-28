@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+// Thin standard-JSON adapter for Slither; compilation is performed by pinned solc-js.
+const fs = require('node:fs');
+const solc = require('solc');
+if (process.argv.includes('--version')) {
+  process.stdout.write('solc, the solidity compiler commandline interface\nVersion: ' + solc.version() + '\n');
+} else if (process.argv.includes('--standard-json')) {
+  // All sources are embedded in build/standard-input.json. No import callback or remote download.
+  process.stdout.write(solc.compile(fs.readFileSync(0, 'utf8')));
+} else {
+  console.error('This adapter supports --version and --standard-json only.');
+  process.exitCode = 2;
+}

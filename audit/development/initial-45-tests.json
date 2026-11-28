@@ -1,0 +1,537 @@
+{
+  "executedAt": "2026-11-09T13:08:16.509Z",
+  "node": "v22.19.0",
+  "network": "Ganache local chain 1337 (not Sepolia)",
+  "passed": 45,
+  "failed": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "purpose": "Constructor roles and empty collection",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Constructor roles and empty collection",
+      "expected": "Admin is not automatically an issuer; IDs start at 1; zero NFT balances.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 472
+    },
+    {
+      "id": "T02",
+      "purpose": "Reject zero admin",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject zero admin",
+      "expected": "Constructor reverts with InvalidAdmin.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 161
+    },
+    {
+      "id": "T03",
+      "purpose": "Interface detection",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Interface detection",
+      "expected": "ERC-165, ERC-721, metadata, AccessControl and ERC-5192 supported; invalid IDs false.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 160
+    },
+    {
+      "id": "T04",
+      "purpose": "Admin grants and revokes issuer role",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Admin grants and revokes issuer role",
+      "expected": "RoleGranted/RoleRevoked identify account, role and sender.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 194
+    },
+    {
+      "id": "T05",
+      "purpose": "Reject unauthorized role changes",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject unauthorized role changes",
+      "expected": "AccessControlUnauthorizedAccount; no role changes.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 353
+    },
+    {
+      "id": "T06",
+      "purpose": "Reject role grant to zero address",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject role grant to zero address",
+      "expected": "InvalidRoleAccount; usable permissions remain unchanged.",
+      "actual": {
+        "fragment": {
+          "type": "error",
+          "inputs": [],
+          "name": "InvalidRoleAccount"
+        },
+        "name": "InvalidRoleAccount",
+        "args": [],
+        "signature": "InvalidRoleAccount()",
+        "selector": "0xeccda526"
+      },
+      "status": "Pass",
+      "durationMs": 223
+    },
+    {
+      "id": "T07",
+      "purpose": "Issue certificate and inspect exact state",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Issue certificate and inspect exact state",
+      "expected": "ID, owner, hashes, issuer, timestamps, key and balance match; Valid and locked.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 352
+    },
+    {
+      "id": "T08",
+      "purpose": "Mint event arguments and indexed topics",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Mint event arguments and indexed topics",
+      "expected": "One Transfer, Issued, Locked; exact recipient/evidence; three indexed Issued fields.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 318
+    },
+    {
+      "id": "T09",
+      "purpose": "Reject issuance by outsider and unprivileged admin",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject issuance by outsider and unprivileged admin",
+      "expected": "Both require ISSUER_ROLE; no token, key or balance change.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 343
+    },
+    {
+      "id": "T10",
+      "purpose": "Reject zero recipient",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject zero recipient",
+      "expected": "InvalidRecipient; ID/key/balances preserved.",
+      "actual": {
+        "fragment": {
+          "type": "error",
+          "inputs": [],
+          "name": "InvalidRecipient"
+        },
+        "name": "InvalidRecipient",
+        "args": [],
+        "signature": "InvalidRecipient()",
+        "selector": "0x9c8d2cd2"
+      },
+      "status": "Pass",
+      "durationMs": 223
+    },
+    {
+      "id": "T11",
+      "purpose": "Reject contract itself",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject contract itself",
+      "expected": "InvalidRecipient; ID/key/balances preserved.",
+      "actual": {
+        "fragment": {
+          "type": "error",
+          "inputs": [],
+          "name": "InvalidRecipient"
+        },
+        "name": "InvalidRecipient",
+        "args": [],
+        "signature": "InvalidRecipient()",
+        "selector": "0x9c8d2cd2"
+      },
+      "status": "Pass",
+      "durationMs": 229
+    },
+    {
+      "id": "T12",
+      "purpose": "Reject zero equipment or report hash",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject zero equipment or report hash",
+      "expected": "InvalidHash for each zero hash.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 343
+    },
+    {
+      "id": "T13",
+      "purpose": "Reject expiry at or before current time",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject expiry at or before current time",
+      "expected": "InvalidExpiry for zero, now minus one and now.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 439
+    },
+    {
+      "id": "T14",
+      "purpose": "Minimum future expiry",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Minimum future expiry",
+      "expected": "Issuance at now plus one second succeeds, then expires exactly at deadline.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 337
+    },
+    {
+      "id": "T15",
+      "purpose": "Maximum uint256 expiry",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Maximum uint256 expiry",
+      "expected": "Accepted without casting/overflow; no policy maximum beyond a future timestamp.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 316
+    },
+    {
+      "id": "T16",
+      "purpose": "Duplicate evidence cannot be reminted to another recipient or expiry",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Duplicate evidence cannot be reminted to another recipient or expiry",
+      "expected": "DuplicateCertificate; original ownership and key remain.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 437
+    },
+    {
+      "id": "T17",
+      "purpose": "Different report creates a new certificate",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Different report creates a new certificate",
+      "expected": "Renewal has a new ID; old record remains unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 508
+    },
+    {
+      "id": "T18",
+      "purpose": "Different equipment or issuer has an independent key",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Different equipment or issuer has an independent key",
+      "expected": "Same report may describe another device; another issuer attests independently.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 690
+    },
+    {
+      "id": "T19",
+      "purpose": "Matching evidence verifies; either mismatch fails",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Matching evidence verifies; either mismatch fails",
+      "expected": "True only for both exact hashes on a Valid certificate.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 329
+    },
+    {
+      "id": "T20",
+      "purpose": "Reject unknown IDs in every certificate query",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject unknown IDs in every certificate query",
+      "expected": "ERC721NonexistentToken for 0, next ID and uint256 maximum.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 1781
+    },
+    {
+      "id": "T21",
+      "purpose": "Computed expiry at deadline -1",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Computed expiry at deadline -1",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 342
+    },
+    {
+      "id": "T22",
+      "purpose": "Computed expiry at deadline 0",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Computed expiry at deadline 0",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 339
+    },
+    {
+      "id": "T23",
+      "purpose": "Computed expiry at deadline 1",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Computed expiry at deadline 1",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 326
+    },
+    {
+      "id": "T24",
+      "purpose": "Original issuer revokes once",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Original issuer revokes once",
+      "expected": "Revoked event; false verification; record, owner and NFT balance retained.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 434
+    },
+    {
+      "id": "T25",
+      "purpose": "Admin emergency revocation",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Admin emergency revocation",
+      "expected": "Admin can revoke certificates issued by either institution.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 662
+    },
+    {
+      "id": "T26",
+      "purpose": "Reject revocation by another issuer, lab or outsider",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject revocation by another issuer, lab or outsider",
+      "expected": "UnauthorizedRevocation; live certificate unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 703
+    },
+    {
+      "id": "T27",
+      "purpose": "Reject repeated revocation",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject repeated revocation",
+      "expected": "AlreadyRevoked; no second mutation or token deletion.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 692
+    },
+    {
+      "id": "T28",
+      "purpose": "Issuer removal preserves history and blocks issuance/revocation",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Issuer removal preserves history and blocks issuance/revocation",
+      "expected": "Certificate remains Valid; removed issuer loses both mutation permissions; admin recovers.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 689
+    },
+    {
+      "id": "T29",
+      "purpose": "Revocation precedence and revocation after expiry",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Revocation precedence and revocation after expiry",
+      "expected": "Expired can become Revoked; later reads stay Revoked.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 400
+    },
+    {
+      "id": "T30",
+      "purpose": "Duplicate key persists after expiry and revocation",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Duplicate key persists after expiry and revocation",
+      "expected": "Neither state frees the used key; new report required.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 650
+    },
+    {
+      "id": "T31",
+      "purpose": "Reject transferFrom",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject transferFrom",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 437
+    },
+    {
+      "id": "T32",
+      "purpose": "Reject safeTransferFrom(address,address,uint256)",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject safeTransferFrom(address,address,uint256)",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 435
+    },
+    {
+      "id": "T33",
+      "purpose": "Reject safeTransferFrom(address,address,uint256,bytes)",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject safeTransferFrom(address,address,uint256,bytes)",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 455
+    },
+    {
+      "id": "T34",
+      "purpose": "Per-token approval cannot bypass locking",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Per-token approval cannot bypass locking",
+      "expected": "Approval works as inherited; approved transfer still reverts.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 470
+    },
+    {
+      "id": "T35",
+      "purpose": "Operator approval cannot bypass locking",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Operator approval cannot bypass locking",
+      "expected": "ApprovalForAll is preserved; operator transfer still reverts.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 474
+    },
+    {
+      "id": "T36",
+      "purpose": "Locked for self-transfers, burns and terminal states",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Locked for self-transfers, burns and terminal states",
+      "expected": "Transfer to self/zero, expired and revoked transfers all revert.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 915
+    },
+    {
+      "id": "T37",
+      "purpose": "Safe-mint callback sees complete state",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Safe-mint callback sees complete state",
+      "expected": "Recipient observes its ownership, original issuer and locked status.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 519
+    },
+    {
+      "id": "T38",
+      "purpose": "Reject receiver without ERC721Receiver",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Reject receiver without ERC721Receiver",
+      "expected": "ERC721InvalidReceiver; ID, records, key and recipient balance roll back.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 285
+    },
+    {
+      "id": "T39",
+      "purpose": "Rejected safe mint can be retried with the same evidence",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Rejected safe mint can be retried with the same evidence",
+      "expected": "Failed receipt status 0; no key leak; accepting retry gets ID 1.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 703
+    },
+    {
+      "id": "T40",
+      "purpose": "Authorized receiver cannot reenter issue or revoke",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Authorized receiver cannot reenter issue or revoke",
+      "expected": "Both callbacks return ReentrancyGuardReentrantCall; outer issue remains Valid with one token.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 633
+    },
+    {
+      "id": "T41",
+      "purpose": "Bubbled callback failure rolls back every mint effect",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Bubbled callback failure rolls back every mint effect",
+      "expected": "No token, increment or used key; later unrelated user can mint.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 446
+    },
+    {
+      "id": "T42",
+      "purpose": "Ordinary Ether and payable issue are rejected",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Ordinary Ether and payable issue are rejected",
+      "expected": "Contract holds no Ether from plain transfers or nonpayable calls.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 190
+    },
+    {
+      "id": "T43",
+      "purpose": "Issuer voluntarily renounces role and can be reauthorized",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Issuer voluntarily renounces role and can be reauthorized",
+      "expected": "History survives; renunciation blocks changes; regrant restores original-issuer revocation.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 604
+    },
+    {
+      "id": "T44",
+      "purpose": "Unknown revocation and transfer cannot create records",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Unknown revocation and transfer cannot create records",
+      "expected": "ERC721NonexistentToken; no new tokens.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 324
+    },
+    {
+      "id": "T45",
+      "purpose": "Multiple issuers and certificates remain isolated",
+      "preconditions": "Fresh local deployment; admin A, issuers I/J, lab L, outsider U, operator O.",
+      "steps": "Multiple issuers and certificates remain isolated",
+      "expected": "Revoking one certificate cannot alter another issuer record or aggregate NFT balances.",
+      "actual": "All specified assertions passed.",
+      "status": "Pass",
+      "durationMs": 608
+    }
+  ],
+  "command": "npm test",
+  "build": {
+    "compiler": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "metadata",
+            "evm.bytecode",
+            "evm.deployedBytecode"
+          ],
+          "": [
+            "ast"
+          ]
+        }
+      }
+    },
+    "runtimeBytes": 6819,
+    "bytecodeSha256": "b140de822a63da72f4f32d816707a8984e0d0e01164e59c7a53367ec50a95862",
+    "runtimeSha256": "49866df5e43b78f1cd29ed2cfb14cde27070b8f1adbc31543533419cffdb93a8",
+    "sources": {
+      "contracts/CalibPass.sol": "2174151e536e9da47c19c7d2efaece92ecaec0c255f725817e303071a8314232",
+      "@openzeppelin/contracts/token/ERC721/ERC721.sol": "330a87f2bf94083df8ddd341735d712866455042aaca58d33ee1799773e1cae1",
+      "@openzeppelin/contracts/token/ERC721/IERC721.sol": "ff0eb9902bf0ac099205615fac90eacf34fae637571b05aab3ea35dea53d5f17",
+      "@openzeppelin/contracts/utils/introspection/IERC165.sol": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca",
+      "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "33223782ea652dca413702ce92f9f59d91d758a035065b24bbedb7dc60c63a78",
+      "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol": "f2041b1685dcf0cf6b968d9b8454e5a46068b1df5ab0e82ba0b269fa2f3099a8",
+      "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "eafee3ffdc7cb2fba4bf6bd16fb28f8e5b4679742e81c2ad42a1b1df5c179feb",
+      "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b",
+      "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+      "@openzeppelin/contracts/utils/Strings.sol": "2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3",
+      "@openzeppelin/contracts/utils/math/Math.sol": "92fee281fd46a1b058b190cf21d6b1a528f0433a907850ae1c9bcf36c5c0cd98",
+      "@openzeppelin/contracts/utils/Panic.sol": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec",
+      "@openzeppelin/contracts/utils/math/SafeCast.sol": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9",
+      "@openzeppelin/contracts/utils/math/SignedMath.sol": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7",
+      "@openzeppelin/contracts/utils/introspection/ERC165.sol": "61a2b12c96857aaa35f48aeda67a4281637a42494c0b3795be0ae976aa7b3793",
+      "@openzeppelin/contracts/access/AccessControl.sol": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "@openzeppelin/contracts/access/IAccessControl.sol": "140304b7e99d517c57a13f391dfd3b550ca633a507f7b2af130f391b6cd89cc5",
+      "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+      "contracts/interfaces/IERC5192.sol": "7fe1bd91f0c834068ba24d46aba171cda52d08444054a0d51d4bd26cb6c233c5"
+    }
+  }
+}

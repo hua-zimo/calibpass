@@ -1,0 +1,207 @@
+
+> csit5760-calibpass@1.0.0 demo
+> node scripts/demo.cjs
+
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_darwin_arm64_127.node'
+Require stack:
+- ./node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+- ./node_modules/ganache/dist/node/core.js
+- ./tests/support.cjs
+- ./scripts/demo.cjs
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+Compiled CalibPass: 0.8.26+commit.8a97fa7a.Emscripten.clang, Shanghai, optimizer 200; 7290 runtime bytes.
+{
+  "network": "Ganache local only; NOT Sepolia",
+  "chainId": 1337,
+  "executedAt": "2026-11-10T00:48:58.573Z",
+  "address": "0x36Dca80D249Dbd233cA971901cBf2d35dBcCb88B",
+  "deployer": "0x47B7b5850b1D0f97E2F7A402dB3009580c89E7cD",
+  "issuer": "0x5C2AA5D5ac9Fcda527A37c63acd04C2e253D0eAd",
+  "lab": "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+  "deploymentTransaction": "0xb06d3202427142b0e01026f42163ab731a042d3c8c4ef2ababc7407fb58a1050",
+  "blockNumber": 1,
+  "runtimeMatches": true,
+  "build": {
+    "compiler": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200,
+        "details": {
+          "yul": false
+        }
+      },
+      "viaIR": false,
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "metadata",
+            "evm.bytecode",
+            "evm.deployedBytecode"
+          ],
+          "": [
+            "ast"
+          ]
+        }
+      }
+    },
+    "runtimeBytes": 7290,
+    "buildScriptSha256": "d21826d34fa90dcb8816360dd85eef4678518f4c6ba3c4fc064d40ad4cdc5ee7",
+    "bytecodeSha256": "9921bc627903a82f084a758476ddd369f511c403ef8697670093eed6cfeb166e",
+    "runtimeSha256": "aac3c7d9f7947ad41e8c786d953f8f30ba6f089d9a92fb550a5dd74a2d9a3178",
+    "sources": {
+      "contracts/CalibPass.sol": "2174151e536e9da47c19c7d2efaece92ecaec0c255f725817e303071a8314232",
+      "@openzeppelin/contracts/token/ERC721/ERC721.sol": "330a87f2bf94083df8ddd341735d712866455042aaca58d33ee1799773e1cae1",
+      "@openzeppelin/contracts/token/ERC721/IERC721.sol": "ff0eb9902bf0ac099205615fac90eacf34fae637571b05aab3ea35dea53d5f17",
+      "@openzeppelin/contracts/utils/introspection/IERC165.sol": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca",
+      "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "33223782ea652dca413702ce92f9f59d91d758a035065b24bbedb7dc60c63a78",
+      "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol": "f2041b1685dcf0cf6b968d9b8454e5a46068b1df5ab0e82ba0b269fa2f3099a8",
+      "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "eafee3ffdc7cb2fba4bf6bd16fb28f8e5b4679742e81c2ad42a1b1df5c179feb",
+      "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b",
+      "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+      "@openzeppelin/contracts/utils/Strings.sol": "2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3",
+      "@openzeppelin/contracts/utils/math/Math.sol": "92fee281fd46a1b058b190cf21d6b1a528f0433a907850ae1c9bcf36c5c0cd98",
+      "@openzeppelin/contracts/utils/Panic.sol": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec",
+      "@openzeppelin/contracts/utils/math/SafeCast.sol": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9",
+      "@openzeppelin/contracts/utils/math/SignedMath.sol": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7",
+      "@openzeppelin/contracts/utils/introspection/ERC165.sol": "61a2b12c96857aaa35f48aeda67a4281637a42494c0b3795be0ae976aa7b3793",
+      "@openzeppelin/contracts/access/AccessControl.sol": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "@openzeppelin/contracts/access/IAccessControl.sol": "140304b7e99d517c57a13f391dfd3b550ca633a507f7b2af130f391b6cd89cc5",
+      "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+      "contracts/interfaces/IERC5192.sol": "7fe1bd91f0c834068ba24d46aba171cda52d08444054a0d51d4bd26cb6c233c5"
+    }
+  },
+  "evidence": {
+    "normalizedId": "BAL-001",
+    "equipmentHash": "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+    "reportHash": "0x733e174a91e1d82ebbd9e540b423bf3c5e91923be4a607d11e49cfd180827633"
+  },
+  "renewalEvidence": {
+    "normalizedId": "BAL-001",
+    "equipmentHash": "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+    "reportHash": "0x2594a6d411921d321bfdd34402baf5eceb7e579ef8dbecfd4c4597c8c93b7d11"
+  },
+  "readOnlyInspection": {
+    "networkChainId": "1337",
+    "blockNumber": 4,
+    "tokenId": "1",
+    "issuer": "0x5C2AA5D5ac9Fcda527A37c63acd04C2e253D0eAd",
+    "recipient": "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+    "issuedAt": "1794225600",
+    "validUntil": "1794229200",
+    "recordedEquipmentHash": "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+    "recordedReportHash": "0x733e174a91e1d82ebbd9e540b423bf3c5e91923be4a607d11e49cfd180827633",
+    "evidenceMatches": true,
+    "status": "Valid",
+    "currentlyValidAndMatching": true,
+    "locked": true
+  },
+  "observations": {
+    "matchingEvidence": true,
+    "modifiedReport": false,
+    "firstCertificateStatus": "Revoked",
+    "renewalBeforeExpiry": "Valid",
+    "renewalAtExpiry": "Expired",
+    "labNFTBalance": "2"
+  },
+  "entries": [
+    {
+      "label": "Deploy",
+      "transactionHash": "0xb06d3202427142b0e01026f42163ab731a042d3c8c4ef2ababc7407fb58a1050",
+      "blockNumber": 1,
+      "status": 1,
+      "gasUsed": "1803179"
+    },
+    {
+      "label": "Issue certificate 1",
+      "transactionHash": "0x3eb08e680f4805cc0c5fec7c1f8746abda50dc6e1e43720edb502012b4ea9d3e",
+      "blockNumber": 4,
+      "status": 1,
+      "gasUsed": "223564",
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0x0000000000000000000000000000000000000000",
+            "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+            "1"
+          ]
+        },
+        {
+          "name": "Issued",
+          "args": [
+            "1",
+            "0x5C2AA5D5ac9Fcda527A37c63acd04C2e253D0eAd",
+            "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+            "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+            "0x733e174a91e1d82ebbd9e540b423bf3c5e91923be4a607d11e49cfd180827633",
+            "1794229200"
+          ]
+        },
+        {
+          "name": "Locked",
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Revoke certificate 1",
+      "transactionHash": "0x32350b31f6ef001a5cacbcb609a54126c4af96fcde16bcdd8806901af7df38b8",
+      "blockNumber": 5,
+      "status": 1,
+      "gasUsed": "56900",
+      "events": [
+        {
+          "name": "Revoked",
+          "args": [
+            "1",
+            "0x5C2AA5D5ac9Fcda527A37c63acd04C2e253D0eAd"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Issue renewal certificate 2",
+      "transactionHash": "0x6de1934f79f1b717a62a5158d477d64b6b875063f6d833da8a2d946e60dac07d",
+      "blockNumber": 6,
+      "status": 1,
+      "gasUsed": "206464",
+      "events": [
+        {
+          "name": "Transfer",
+          "args": [
+            "0x0000000000000000000000000000000000000000",
+            "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+            "2"
+          ]
+        },
+        {
+          "name": "Issued",
+          "args": [
+            "2",
+            "0x5C2AA5D5ac9Fcda527A37c63acd04C2e253D0eAd",
+            "0x17fd6C9e4dF5b39FD17aB7007dBb63cFCFc14d05",
+            "0x0610d7ee786f042785c585932933b807b93cd2509fbb6d45621bc28893403a5a",
+            "0x2594a6d411921d321bfdd34402baf5eceb7e579ef8dbecfd4c4597c8c93b7d11",
+            "1794229200"
+          ]
+        },
+        {
+          "name": "Locked",
+          "args": [
+            "2"
+          ]
+        }
+      ]
+    }
+  ]
+}

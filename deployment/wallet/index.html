@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CalibPass 测试网操作</title><link rel="stylesheet" href="/style.css"><script src="/ethers.js" defer></script><script src="/app.js" defer></script></head><body><main>
+<h1>CalibPass 测试网操作</h1><p>用实验室校准证书演示签发、验证和撤销。仅支持 Sepolia；每笔交易由你的钱包确认。</p>
+<section><h2>1. 连接测试网钱包</h2><button id="connect">连接 MetaMask / 切换 Sepolia</button><p id="account">尚未连接</p><p>助记词和私钥只留在钱包里，本页面没有输入它们的位置。</p></section>
+<section><h2>2. 部署或加载合约</h2><button id="deploy">部署 CalibPass（当前钱包为管理员）</button><label>已有合约地址<input id="address" autocomplete="off" placeholder="0x…"></label><button id="attach">加载已有合约</button><p id="contract">尚未加载</p></section>
+<section><h2>3. 授予签发权限</h2><label>签发方钱包地址<input id="issuer" autocomplete="off" placeholder="演示时可使用当前钱包"></label><button id="grant">授予签发权限</button><button id="remove">移除签发权限</button><p>移除权限只阻止后续签发；历史证书需要另行撤销。</p></section>
+<section><h2>4. 签发证书</h2><p>先下载 <a href="/example.pdf" download="calibration-report.pdf">示例报告</a>；更新版本使用 <a href="/example-v2.pdf" download="calibration-report-v2.pdf">第二份报告</a>。示例均为虚构数据。</p>
+<label>设备编号<input id="equipment" value="BAL-001" maxlength="64"></label><label>PDF 文件（仅在浏览器中计算哈希，不上传）<input id="file" type="file" accept="application/pdf"></label><label>接收方钱包<input id="recipient" autocomplete="off"></label><label>有效期（小时）<input id="hours" type="number" min="1" max="87600" value="24"></label><button id="issue">签发不可转让 NFT</button></section>
+<section><h2>5. 验证或撤销</h2><label>证书 NFT 编号<input id="token" type="number" min="1" value="1"></label><button id="verify">查询和验证（无需交易费）</button><button id="revoke">撤销此证书</button><pre id="verification">尚未查询</pre><p>文件匹配与当前有效是两个判断。区块链不能证明实际校准已发生。</p></section>
+<section><h2>6. 保存公开证据</h2><button id="export">下载公开交易记录</button><a href="/verification-input.json" download="verification-input.json">下载 Etherscan 验证源文件</a><p>导出的记录包含公开地址和交易哈希，不含钱包秘密。查看项目中的 DEPLOYMENT_zh.md 完成源码验证及证据导入。</p></section>
+<section><h2>操作记录</h2><pre id="log" aria-live="polite">准备就绪。请先连接钱包。</pre></section>
+</main></body></html>

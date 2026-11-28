@@ -1,0 +1,596 @@
+{
+  "executedAt": "2026-11-28T06:20:36.533Z",
+  "node": "v22.19.0",
+  "network": "Ganache local chain 1337 (not Sepolia)",
+  "passed": 52,
+  "failed": 0,
+  "tests": [
+    {
+      "id": "T01",
+      "purpose": "Constructor roles and empty collection",
+      "preconditions": "Fresh contract deployed with administrator A; the recipient holds no NFTs.",
+      "steps": "Query A’s admin and issuer roles, nextTokenId, recipient balance, name, and symbol.",
+      "expected": "Admin is not automatically an issuer; IDs start at 1; zero NFT balances.",
+      "actual": "A held the admin role but not the issuer role. nextTokenId was 1, the recipient balance was 0, and token metadata was CalibPass Calibration Certificate / CALIB.",
+      "status": "Pass",
+      "durationMs": 301
+    },
+    {
+      "id": "T02",
+      "purpose": "Reject zero admin",
+      "preconditions": "An administrator signer can deploy the compiled contract.",
+      "steps": "Deploy with the zero address as the constructor argument.",
+      "expected": "Constructor reverts with InvalidAdmin.",
+      "actual": "The constructor returned InvalidAdmin.",
+      "status": "Pass",
+      "durationMs": 112
+    },
+    {
+      "id": "T03",
+      "purpose": "Interface detection",
+      "preconditions": "The deployed contract has an ERC-721 and ERC-5192 interface.",
+      "steps": "Query the five supported interface IDs, 0xffffffff, and 0x00000000.",
+      "expected": "ERC-165, ERC-721, metadata, AccessControl and ERC-5192 supported; invalid IDs false.",
+      "actual": "ERC-165, ERC-721, ERC-721 metadata, AccessControl, and ERC-5192 returned true. Both unsupported values returned false.",
+      "status": "Pass",
+      "durationMs": 121
+    },
+    {
+      "id": "T04",
+      "purpose": "Admin grants and revokes issuer role",
+      "preconditions": "A manages the issuer role; the outsider initially has no issuer role.",
+      "steps": "A grants and then revokes the outsider’s issuer role; inspect both receipts and query membership.",
+      "expected": "RoleGranted/RoleRevoked identify account, role and sender.",
+      "actual": "RoleGranted identified the requested account, role, and A. RoleRevoked identified the account, and the final membership check was false.",
+      "status": "Pass",
+      "durationMs": 137
+    },
+    {
+      "id": "T05",
+      "purpose": "Reject unauthorized role changes",
+      "preconditions": "Issuer J has the issuer role; the outsider lacks role administration permission.",
+      "steps": "Call grantRole and revokeRole from the outsider account for J.",
+      "expected": "AccessControlUnauthorizedAccount; no role changes.",
+      "actual": "Both transactions reverted with AccessControlUnauthorizedAccount (receipt status 0), and tested state was unchanged.",
+      "status": "Pass",
+      "durationMs": 259
+    },
+    {
+      "id": "T06",
+      "purpose": "Reject role grant to zero address",
+      "preconditions": "A holds role administration permission.",
+      "steps": "A calls grantRole for the issuer role with the zero address.",
+      "expected": "InvalidRoleAccount; usable permissions remain unchanged.",
+      "actual": "InvalidRoleAccount; receipt status 0 and the recorded state snapshot was unchanged.",
+      "status": "Pass",
+      "durationMs": 171
+    },
+    {
+      "id": "T07",
+      "purpose": "Issue certificate and inspect exact state",
+      "preconditions": "Issuer I is authorized; the recipient has no certificate in a fresh deployment.",
+      "steps": "Issue one certificate with the fixture hashes and deadline now + 3600 seconds; query its owner, record, key, and status.",
+      "expected": "ID, owner, hashes, issuer, timestamps, key and balance match; Valid and locked.",
+      "actual": "Token 1 was locked and Valid. The recipient owned it and had balance 1; nextTokenId was 2. Issuer, hashes, receipt block time, expiry, and used key matched the fixture.",
+      "status": "Pass",
+      "durationMs": 249
+    },
+    {
+      "id": "T08",
+      "purpose": "Mint event arguments and indexed topics",
+      "preconditions": "Issuer I can mint to the recipient.",
+      "steps": "Issue a certificate and decode the Transfer, Issued, and Locked logs.",
+      "expected": "One Transfer, Issued, Locked; exact recipient/evidence; three indexed Issued fields.",
+      "actual": "Each event occurred once. Transfer was from zero to the recipient; the issuer and hashes matched, Locked named the minted ID, and Issued had four topics including the signature.",
+      "status": "Pass",
+      "durationMs": 219
+    },
+    {
+      "id": "T09",
+      "purpose": "Reject issuance by outsider and unprivileged admin",
+      "preconditions": "A has only the admin role; the outsider has no issuer role.",
+      "steps": "Submit valid issue inputs from A and from the outsider.",
+      "expected": "Both require ISSUER_ROLE; no token, key or balance change.",
+      "actual": "Both calls reverted with AccessControlUnauthorizedAccount (status 0). The tested record, roles, token counter, and balances matched their initial snapshot.",
+      "status": "Pass",
+      "durationMs": 257
+    },
+    {
+      "id": "T10",
+      "purpose": "Reject zero recipient",
+      "preconditions": "Issuer I is authorized; hashes and deadline are valid.",
+      "steps": "Call issue with the zero recipient address.",
+      "expected": "InvalidRecipient; ID/key/balances preserved.",
+      "actual": "InvalidRecipient; receipt status 0 and the recorded state snapshot was unchanged.",
+      "status": "Pass",
+      "durationMs": 174
+    },
+    {
+      "id": "T11",
+      "purpose": "Reject contract itself",
+      "preconditions": "Issuer I is authorized; hashes and deadline are valid.",
+      "steps": "Call issue with CalibPass itself as the recipient.",
+      "expected": "InvalidRecipient; ID/key/balances preserved.",
+      "actual": "InvalidRecipient; receipt status 0 and the recorded state snapshot was unchanged.",
+      "status": "Pass",
+      "durationMs": 168
+    },
+    {
+      "id": "T12",
+      "purpose": "Reject zero equipment or report hash",
+      "preconditions": "Issuer I, a usable recipient, and a future deadline are available.",
+      "steps": "Issue with a zero equipment hash, then with a zero report hash.",
+      "expected": "InvalidHash for each zero hash.",
+      "actual": "Both calls reverted with InvalidHash (status 0); the recorded state snapshot was unchanged.",
+      "status": "Pass",
+      "durationMs": 249
+    },
+    {
+      "id": "T13",
+      "purpose": "Reject expiry at or before current time",
+      "preconditions": "Issuer I and nonzero hashes are available; current block time is t.",
+      "steps": "Submit deadlines 0, t−1, and t with otherwise valid inputs.",
+      "expected": "InvalidExpiry for zero, now minus one and now.",
+      "actual": "All three calls reverted with InvalidExpiry (status 0), with no change in the recorded state snapshot.",
+      "status": "Pass",
+      "durationMs": 348
+    },
+    {
+      "id": "T14",
+      "purpose": "Minimum future expiry",
+      "preconditions": "Issuer I can mint; the clock can be controlled at block time t.",
+      "steps": "Issue with deadline t+1 second; query immediately and at t+1.",
+      "expected": "Issuance at now plus one second succeeds, then expires exactly at deadline.",
+      "actual": "The token was Valid after issuance and Expired at t+1.",
+      "status": "Pass",
+      "durationMs": 226
+    },
+    {
+      "id": "T15",
+      "purpose": "Maximum uint256 expiry",
+      "preconditions": "Issuer I and valid evidence are available.",
+      "steps": "Use 2^256−1 as validUntil, then inspect the stored timestamp and status.",
+      "expected": "Accepted without casting/overflow; no policy maximum beyond a future timestamp.",
+      "actual": "The full maximum uint256 value was stored and status was Valid.",
+      "status": "Pass",
+      "durationMs": 217
+    },
+    {
+      "id": "T16",
+      "purpose": "Duplicate evidence cannot be reminted to another recipient or expiry",
+      "preconditions": "Issuer I has already issued a certificate using both fixture hashes.",
+      "steps": "Repeat the same hash pair from I with a changed recipient and deadline.",
+      "expected": "DuplicateCertificate; original ownership and key remain.",
+      "actual": "DuplicateCertificate; receipt status 0 and the original record and recipient balances remained unchanged.",
+      "status": "Pass",
+      "durationMs": 328
+    },
+    {
+      "id": "T17",
+      "purpose": "Different report creates a new certificate",
+      "preconditions": "The recipient holds token 1 for the first report.",
+      "steps": "Issue a second certificate for the same equipment with a distinct report hash.",
+      "expected": "Renewal has a new ID; old record remains unchanged.",
+      "actual": "The new ID was 2 and the recipient balance was 2. Every stored field of token 1 matched its pre-renewal record.",
+      "status": "Pass",
+      "durationMs": 353
+    },
+    {
+      "id": "T18",
+      "purpose": "Different equipment or issuer has an independent key",
+      "preconditions": "Both I and J have issuer rights; the first certificate uses BAL-001.",
+      "steps": "Issue again with BAL-002; issue the original hash pair under J.",
+      "expected": "Same report may describe another device; another issuer attests independently.",
+      "actual": "The three IDs were 1, 2, and 3. The third record named J, showing that issuer and equipment contribute to distinct keys.",
+      "status": "Pass",
+      "durationMs": 490
+    },
+    {
+      "id": "T19",
+      "purpose": "Matching evidence verifies; either mismatch fails",
+      "preconditions": "A valid certificate records both fixture hashes.",
+      "steps": "Verify the matching pair, then substitute zero or a different value for each hash in turn.",
+      "expected": "True only for both exact hashes on a Valid certificate.",
+      "actual": "The matching pair returned true; all four mismatching pairs returned false.",
+      "status": "Pass",
+      "durationMs": 242
+    },
+    {
+      "id": "T20",
+      "purpose": "Reject unknown IDs in every certificate query",
+      "preconditions": "The collection is empty and IDs 0, 1, and 2^256−1 are absent.",
+      "steps": "Use each ID for getCertificate, status, locked, ownerOf, tokenURI, and verify.",
+      "expected": "ERC721NonexistentToken for 0, next ID and uint256 maximum.",
+      "actual": "All 18 read calls reverted with ERC721NonexistentToken. The recorded state snapshot stayed the same.",
+      "status": "Pass",
+      "durationMs": 1376
+    },
+    {
+      "id": "T21",
+      "purpose": "Computed expiry at deadline -1",
+      "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+      "steps": "Set the block time to d−1 and read status, verify, owner, lock, and report hash.",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "Status was Valid and verify returned true. The original recipient, locked flag, and report hash matched.",
+      "status": "Pass",
+      "durationMs": 243
+    },
+    {
+      "id": "T22",
+      "purpose": "Computed expiry at deadline 0",
+      "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+      "steps": "Set the block time to d and read status, verify, owner, lock, and report hash.",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "Status was Expired and verify returned false. The original recipient, locked flag, and report hash matched.",
+      "status": "Pass",
+      "durationMs": 244
+    },
+    {
+      "id": "T23",
+      "purpose": "Computed expiry at deadline 1",
+      "preconditions": "A valid certificate expires at d; Ganache block time is controllable.",
+      "steps": "Set the block time to d+1 and read status, verify, owner, lock, and report hash.",
+      "expected": "Exact complementary time boundary; NFT ownership and locked status unchanged.",
+      "actual": "Status was Expired and verify returned false. The original recipient, locked flag, and report hash matched.",
+      "status": "Pass",
+      "durationMs": 243
+    },
+    {
+      "id": "T24",
+      "purpose": "Original issuer revokes once",
+      "preconditions": "Issuer I minted a valid token and retains the issuer role.",
+      "steps": "I revokes the token; inspect Revoked, status, verification, balance, and record fields.",
+      "expected": "Revoked event; false verification; record, owner and NFT balance retained.",
+      "actual": "Revoked named the token and I; status was Revoked and verify returned false. The recipient’s balance was 1 and the other certificate fields matched the original.",
+      "status": "Pass",
+      "durationMs": 294
+    },
+    {
+      "id": "T25",
+      "purpose": "Admin emergency revocation",
+      "preconditions": "Two issuers I and J can each mint a certificate; A is administrator.",
+      "steps": "Mint once under each issuer and revoke each resulting certificate from A.",
+      "expected": "Admin can revoke certificates issued by either institution.",
+      "actual": "Both transactions succeeded and each certificate read as Revoked.",
+      "status": "Pass",
+      "durationMs": 476
+    },
+    {
+      "id": "T26",
+      "purpose": "Reject revocation by another issuer, lab or outsider",
+      "preconditions": "Issuer I minted a token; J, the recipient, and an outsider have no authority over it.",
+      "steps": "Attempt revocation from J, then from the recipient and outsider.",
+      "expected": "UnauthorizedRevocation; live certificate unchanged.",
+      "actual": "All three calls reverted with UnauthorizedRevocation (status 0), and the recorded snapshots matched.",
+      "status": "Pass",
+      "durationMs": 581
+    },
+    {
+      "id": "T27",
+      "purpose": "Reject repeated revocation",
+      "preconditions": "Issuer I has already revoked the token.",
+      "steps": "Repeat revoke as I and then as A.",
+      "expected": "AlreadyRevoked; no second mutation or token deletion.",
+      "actual": "Both calls reverted with AlreadyRevoked (status 0); neither changed the record or balances.",
+      "status": "Pass",
+      "durationMs": 479
+    },
+    {
+      "id": "T28",
+      "purpose": "Issuer removal preserves history and blocks issuance/revocation",
+      "preconditions": "Token is valid and was issued by I; A can modify roles.",
+      "steps": "A removes I’s role, verify the token, attempt mint and revoke from I, then revoke from A.",
+      "expected": "Certificate remains Valid; removed issuer loses both mutation permissions; admin recovers.",
+      "actual": "Matching evidence gave true after role removal; I’s mint and revoke reverted with AccessControlUnauthorizedAccount and UnauthorizedRevocation. A’s revocation set status to Revoked.",
+      "status": "Pass",
+      "durationMs": 508
+    },
+    {
+      "id": "T29",
+      "purpose": "Revocation precedence and revocation after expiry",
+      "preconditions": "Certificate has reached its expiry deadline; I retains the issuer role.",
+      "steps": "Read its status at d, revoke from I, then read again at d+1.",
+      "expected": "Expired can become Revoked; later reads stay Revoked.",
+      "actual": "Status read Expired at d and Revoked at d+1, confirming revocation takes precedence.",
+      "status": "Pass",
+      "durationMs": 289
+    },
+    {
+      "id": "T30",
+      "purpose": "Duplicate key persists after expiry and revocation",
+      "preconditions": "I has already minted the relevant hash pair; the clock is controllable.",
+      "steps": "Try the same hash pair after expiry, revoke the token, and retry again.",
+      "expected": "Neither state frees the used key; new report required.",
+      "actual": "Both attempts reverted with DuplicateCertificate (status 0), and the tested snapshots were unchanged.",
+      "status": "Pass",
+      "durationMs": 490
+    },
+    {
+      "id": "T31",
+      "purpose": "Reject transferFrom",
+      "preconditions": "Issued, locked NFT is owned by the recipient.",
+      "steps": "Use transferFrom from the owner to the outsider.",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged.",
+      "status": "Pass",
+      "durationMs": 321
+    },
+    {
+      "id": "T32",
+      "purpose": "Reject safeTransferFrom(address,address,uint256)",
+      "preconditions": "Issued, locked NFT is owned by the recipient.",
+      "steps": "Use the three-argument safeTransferFrom from the owner to the outsider.",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged.",
+      "status": "Pass",
+      "durationMs": 323
+    },
+    {
+      "id": "T33",
+      "purpose": "Reject safeTransferFrom(address,address,uint256,bytes)",
+      "preconditions": "Issued, locked NFT is owned by the recipient.",
+      "steps": "Use the four-argument safeTransferFrom with payload 0x1234.",
+      "expected": "TokenLocked even for owner; state and balances unchanged.",
+      "actual": "TokenLocked; receipt status 0 and the owner and balances were unchanged.",
+      "status": "Pass",
+      "durationMs": 326
+    },
+    {
+      "id": "T34",
+      "purpose": "Per-token approval cannot bypass locking",
+      "preconditions": "Recipient holds a locked NFT and can assign a per-token approval.",
+      "steps": "Approve the operator, query getApproved, then transfer as the approved operator.",
+      "expected": "Approval works as inherited; approved transfer still reverts.",
+      "actual": "Approval emitted and getApproved returned the operator. Transfer reverted with TokenLocked (status 0), preserving ownership.",
+      "status": "Pass",
+      "durationMs": 345
+    },
+    {
+      "id": "T35",
+      "purpose": "Operator approval cannot bypass locking",
+      "preconditions": "Recipient holds a locked NFT and can approve an operator for all tokens.",
+      "steps": "Set operator approval, query isApprovedForAll, then safe-transfer as that operator.",
+      "expected": "ApprovalForAll is preserved; operator transfer still reverts.",
+      "actual": "ApprovalForAll emitted and the approval query returned true. Transfer reverted with TokenLocked (status 0), preserving ownership.",
+      "status": "Pass",
+      "durationMs": 333
+    },
+    {
+      "id": "T36",
+      "purpose": "Locked for self-transfers, burns and terminal states",
+      "preconditions": "Recipient owns a locked certificate with a controlled deadline.",
+      "steps": "Try transfers to self or zero, then transfers to another account after expiry and after revocation.",
+      "expected": "Transfer to self/zero, expired and revoked transfers all revert.",
+      "actual": "Self, expired, and revoked transfers reverted with TokenLocked. The zero recipient reverted with ERC721InvalidReceiver. All receipt statuses were 0.",
+      "status": "Pass",
+      "durationMs": 689
+    },
+    {
+      "id": "T37",
+      "purpose": "Safe-mint callback sees complete state",
+      "preconditions": "An accepting receiver can inspect state inside its safe-mint callback.",
+      "steps": "Mint to the accepting receiver; read its observations and ownerOf.",
+      "expected": "Recipient observes its ownership, original issuer and locked status.",
+      "actual": "The receiver observed itself as owner, I as issuer, and locked=true. The recorded owner also matched the receiver.",
+      "status": "Pass",
+      "durationMs": 371
+    },
+    {
+      "id": "T38",
+      "purpose": "Reject receiver without ERC721Receiver",
+      "preconditions": "A recipient contract lacks ERC721Receiver support.",
+      "steps": "Try to mint to the contract; check the used-key flag and NFT balance after rejection.",
+      "expected": "ERC721InvalidReceiver; ID, records, key and recipient balance roll back.",
+      "actual": "ERC721InvalidReceiver with receipt status 0. The key remained unused, balance remained 0, and the state snapshot matched.",
+      "status": "Pass",
+      "durationMs": 212
+    },
+    {
+      "id": "T39",
+      "purpose": "Rejected safe mint can be retried with the same evidence",
+      "preconditions": "A receiver is initially configured to reject the mint.",
+      "steps": "Attempt mint, configure the receiver to accept, and retry from I with the same evidence.",
+      "expected": "Failed receipt status 0; no key leak; accepting retry gets ID 1.",
+      "actual": "The first mint reverted with ERC721InvalidReceiver (status 0). The successful retry used ID 1 and receiver balance was 1.",
+      "status": "Pass",
+      "durationMs": 499
+    },
+    {
+      "id": "T40",
+      "purpose": "Authorized receiver cannot reenter issue or revoke",
+      "preconditions": "The receiver is authorized as an issuer and attempts callbacks during mint.",
+      "steps": "Execute issuance through the receiver and inspect both callback results and final state.",
+      "expected": "Both callbacks return ReentrancyGuardReentrantCall; outer issue remains Valid with one token.",
+      "actual": "Both nested calls failed with ReentrancyGuardReentrantCall. The successful outer issuance left one Valid token, balance 1, and nextTokenId 2.",
+      "status": "Pass",
+      "durationMs": 466
+    },
+    {
+      "id": "T41",
+      "purpose": "Bubbled callback failure rolls back every mint effect",
+      "preconditions": "An authorized receiver lets a rejected callback propagate to the mint.",
+      "steps": "Attempt issuance through the receiver; inspect the counter, evidence key, balance, and a later mint.",
+      "expected": "No token, increment or used key; later unrelated user can mint.",
+      "actual": "The receipt had status 0, nextTokenId was 1, the key was unused, and receiver balance was 0. A separate issuer then minted ID 1.",
+      "status": "Pass",
+      "durationMs": 327
+    },
+    {
+      "id": "T42",
+      "purpose": "Ordinary Ether and payable issue are rejected",
+      "preconditions": "A and I have test Ether; no NFT has been minted yet.",
+      "steps": "Send 1 wei directly and attach 1 wei to an issue call.",
+      "expected": "Contract holds no Ether from plain transfers or nonpayable calls.",
+      "actual": "Both receipts had status 0. The contract Ether balance was 0 and nextTokenId remained 1.",
+      "status": "Pass",
+      "durationMs": 134
+    },
+    {
+      "id": "T43",
+      "purpose": "Issuer voluntarily renounces role and can be reauthorized",
+      "preconditions": "I has an issuer role and has issued a valid certificate.",
+      "steps": "I renounces the role and attempts revoke. A restores the role and I retries.",
+      "expected": "History survives; renunciation blocks changes; regrant restores original-issuer revocation.",
+      "actual": "The first revoke returned UnauthorizedRevocation and the certificate stayed Valid. After reauthorization, I’s revoke succeeded and status was Revoked.",
+      "status": "Pass",
+      "durationMs": 423
+    },
+    {
+      "id": "T44",
+      "purpose": "Unknown revocation and transfer cannot create records",
+      "preconditions": "No certificate exists and token ID 1 is unissued.",
+      "steps": "Attempt revoke and transferFrom for token 1.",
+      "expected": "ERC721NonexistentToken; no new tokens.",
+      "actual": "Both calls reverted with ERC721NonexistentToken (status 0), with no new records or tokens.",
+      "status": "Pass",
+      "durationMs": 249
+    },
+    {
+      "id": "T45",
+      "purpose": "Multiple issuers and certificates remain isolated",
+      "preconditions": "I and J can mint independently to two distinct recipients.",
+      "steps": "Mint both certificates and revoke I’s certificate; verify J’s certificate and query both balances.",
+      "expected": "Revoking one certificate cannot alter another issuer record or aggregate NFT balances.",
+      "actual": "J’s status was Valid and verification returned true. Each recipient still held one NFT.",
+      "status": "Pass",
+      "durationMs": 424
+    },
+    {
+      "id": "T46",
+      "purpose": "Canonical equipment normalization",
+      "preconditions": "Hash helper is loaded; use fixed synthetic bytes.",
+      "steps": "Normalize and hash the lower-case, space-padded equipment ID and its canonical form.",
+      "expected": "Trim/case aliases map to the same hash, preserving the documented device convention.",
+      "actual": "Normalization returned BAL-001. Both evidence objects matched exactly.",
+      "status": "Pass",
+      "durationMs": 83
+    },
+    {
+      "id": "T47",
+      "purpose": "Reject ambiguous equipment identifiers",
+      "preconditions": "Hash helper is loaded with the documented ASCII identifier policy.",
+      "steps": "Normalize empty/blank text, two forms of embedded whitespace, two non-ASCII strings, and a leading hyphen.",
+      "expected": "Empty strings, embedded whitespace, non-ASCII and leading punctuation rejected.",
+      "actual": "All seven rejected inputs threw errors.",
+      "status": "Pass",
+      "durationMs": 84
+    },
+    {
+      "id": "T48",
+      "purpose": "Equipment identifier length boundary",
+      "preconditions": "Hash helper is loaded with the 64-character identifier limit.",
+      "steps": "Normalize strings of 64 and 65 lowercase ASCII letters.",
+      "expected": "64 ASCII characters accepted; 65 rejected.",
+      "actual": "64 letters normalized to uppercase. The 65-character string threw.",
+      "status": "Pass",
+      "durationMs": 81
+    },
+    {
+      "id": "T49",
+      "purpose": "Exact raw report bytes are hashed with SHA-256",
+      "preconditions": "Use the exact bytes REPORT with a trailing LF and an independent Node SHA-256 implementation.",
+      "steps": "Compare the reported digest with Node SHA-256, a CRLF variant, and Keccak-256.",
+      "expected": "Known independent SHA-256 matches; line-ending or content changes change report hash.",
+      "actual": "The reported hash matched independent SHA-256. The CRLF hash and Keccak-256 digest both differed.",
+      "status": "Pass",
+      "durationMs": 82
+    },
+    {
+      "id": "T50",
+      "purpose": "Deployment helper serves only public allowlisted files",
+      "preconditions": "Loopback deployment helper is running and serves the compiled public artifact.",
+      "steps": "GET the home and artifact routes; request four disallowed paths, an invalid Host or Origin, and a POST.",
+      "expected": "CSP enabled; unknown files, wrong Host/Origin and POST denied; malformed Origin cannot crash server.",
+      "actual": "Home and artifact gave 200; home declared CSP frame-ancestors none. Four routes gave 404, Host/Origin gave 403, and POST gave 405.",
+      "status": "Pass",
+      "durationMs": 101
+    },
+    {
+      "id": "T51",
+      "purpose": "Public evidence rejects local chain IDs",
+      "preconditions": "Provider is attached to local Ganache chain 1337.",
+      "steps": "Run the public Sepolia-network validation on this provider.",
+      "expected": "Ganache chain 1337 cannot satisfy public deployment validation.",
+      "actual": "Validation rejected the provider with the Only Sepolia message.",
+      "status": "Pass",
+      "durationMs": 93
+    },
+    {
+      "id": "T52",
+      "purpose": "Chain ID alone cannot mislabel a local chain as Sepolia",
+      "preconditions": "Mock provider reports chain ID 11155111 but a zero genesis hash.",
+      "steps": "Run public-network validation against the mock.",
+      "expected": "A provider claiming 11155111 with another genesis block is rejected.",
+      "actual": "Validation rejected the provider because its genesis is not canonical Sepolia.",
+      "status": "Pass",
+      "durationMs": 80
+    }
+  ],
+  "command": "npm test",
+  "testInputs": {
+    "scripts/compile.cjs": "d21826d34fa90dcb8816360dd85eef4678518f4c6ba3c4fc064d40ad4cdc5ee7",
+    "scripts/test.cjs": "5b1a175914cad9f3a72aca2d0e7d8f28ce1f64df0c3599aed8e33b342e06273e",
+    "scripts/hash.cjs": "be0cb4390d31a41c7ff5510877964e927745ee8ddd1b292bb96ee78b20be03d2",
+    "tests/calibpass.test.cjs": "c78ed2b2637527eedc7ebdc65a6cb6982a9a9d129b3935622d77de84eba0e84a",
+    "tests/case-evidence.json": "a00133d2a54587256d2d59ca8cb20365398cda73cb1731b600bcdd4989dd428e",
+    "tests/support.cjs": "2b95441166ec6fc115efc67403d267ce1e683f16983db3224411974c352f4633",
+    "tests/fixtures/Receivers.sol": "901dd3e744f684c21605680efe3e6ddce558226e710b464c79d197edb6acedb4",
+    "deployment/common.cjs": "28af59e4abb6983d7c14ec419bd88adb35a88cd34ad8c9bb226879e67092dad0",
+    "deployment/wallet-server.cjs": "13adcc375c5185ba5a9783aa3f0ffb700ff1a6b5693549c0bfccc8f108b9a9de"
+  },
+  "runnerExitCode": 0,
+  "executed": 52,
+  "complete": true,
+  "build": {
+    "compiler": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+    "settings": {
+      "optimizer": {
+        "enabled": true,
+        "runs": 200,
+        "details": {
+          "yul": false
+        }
+      },
+      "viaIR": false,
+      "evmVersion": "shanghai",
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "metadata",
+            "evm.bytecode",
+            "evm.deployedBytecode"
+          ],
+          "": [
+            "ast"
+          ]
+        }
+      }
+    },
+    "runtimeBytes": 7290,
+    "buildScriptSha256": "d21826d34fa90dcb8816360dd85eef4678518f4c6ba3c4fc064d40ad4cdc5ee7",
+    "bytecodeSha256": "9921bc627903a82f084a758476ddd369f511c403ef8697670093eed6cfeb166e",
+    "runtimeSha256": "aac3c7d9f7947ad41e8c786d953f8f30ba6f089d9a92fb550a5dd74a2d9a3178",
+    "sources": {
+      "contracts/CalibPass.sol": "2174151e536e9da47c19c7d2efaece92ecaec0c255f725817e303071a8314232",
+      "@openzeppelin/contracts/token/ERC721/ERC721.sol": "330a87f2bf94083df8ddd341735d712866455042aaca58d33ee1799773e1cae1",
+      "@openzeppelin/contracts/token/ERC721/IERC721.sol": "ff0eb9902bf0ac099205615fac90eacf34fae637571b05aab3ea35dea53d5f17",
+      "@openzeppelin/contracts/utils/introspection/IERC165.sol": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca",
+      "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "33223782ea652dca413702ce92f9f59d91d758a035065b24bbedb7dc60c63a78",
+      "@openzeppelin/contracts/token/ERC721/utils/ERC721Utils.sol": "f2041b1685dcf0cf6b968d9b8454e5a46068b1df5ab0e82ba0b269fa2f3099a8",
+      "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "eafee3ffdc7cb2fba4bf6bd16fb28f8e5b4679742e81c2ad42a1b1df5c179feb",
+      "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b",
+      "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+      "@openzeppelin/contracts/utils/Strings.sol": "2db7d21151644c57f75ed3ab55e87f3cf7fbf587a65345650fd740e2cfd50be3",
+      "@openzeppelin/contracts/utils/math/Math.sol": "92fee281fd46a1b058b190cf21d6b1a528f0433a907850ae1c9bcf36c5c0cd98",
+      "@openzeppelin/contracts/utils/Panic.sol": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec",
+      "@openzeppelin/contracts/utils/math/SafeCast.sol": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9",
+      "@openzeppelin/contracts/utils/math/SignedMath.sol": "1ed50b1056af886752f0fb48a0165d381e69bb4a4b18b893b066dc144a7e08d7",
+      "@openzeppelin/contracts/utils/introspection/ERC165.sol": "61a2b12c96857aaa35f48aeda67a4281637a42494c0b3795be0ae976aa7b3793",
+      "@openzeppelin/contracts/access/AccessControl.sol": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "@openzeppelin/contracts/access/IAccessControl.sol": "140304b7e99d517c57a13f391dfd3b550ca633a507f7b2af130f391b6cd89cc5",
+      "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "32fbb1c908ec1b4de85cc1bb10091aebd5816ffe80dfdd5ca5e084fbea67a462",
+      "contracts/interfaces/IERC5192.sol": "7fe1bd91f0c834068ba24d46aba171cda52d08444054a0d51d4bd26cb6c233c5"
+    }
+  }
+}

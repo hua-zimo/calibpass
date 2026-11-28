@@ -1,0 +1,26 @@
+{
+  "status": "verified",
+  "match": "Exact Match",
+  "address": "0x31921A27D97B58E0EC7d9acfF4c128006681c8FF",
+  "chainId": 11155111,
+  "etherscanUrl": "https://sepolia.etherscan.io/address/0x31921A27D97B58E0EC7d9acfF4c128006681c8FF#code",
+  "checkedAt": "2026-11-23T11:22:02.159Z",
+  "method": "Student submitted Standard JSON in Etherscan; public address page independently checked for Source Code Verified / Exact Match. The pasted verification result was compared with the deployed build.",
+  "response": "Successfully generated matching Bytecode and ABI for Contract Address [0x31921A27D97B58E0EC7d9acfF4c128006681c8FF]",
+  "contractName": "CalibPass",
+  "sourcePath": "contracts/CalibPass.sol",
+  "compiler": "v0.8.26+commit.8a97fa7a",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200,
+    "details": {
+      "yul": false
+    }
+  },
+  "evmVersion": "shanghai",
+  "constructorArguments": "000000000000000000000000cfd09c9115b76d96d13ce9f07abae7cfcfe1f046",
+  "deploymentTransaction": "0x27707efedfa9a14f4812194a6d9c843c7e0af085c0439823d7d61198af1b7031",
+  "creationBytecodeSha256": "9921bc627903a82f084a758476ddd369f511c403ef8697670093eed6cfeb166e",
+  "standardInputSha256": "37f35ddbc2ec525106569594530aa9ecebf1e173032b5a31c7ea3812cd3dc5b3",
+  "abiMatched": true
+}

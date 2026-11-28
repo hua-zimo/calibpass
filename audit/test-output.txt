@@ -1,0 +1,331 @@
+TAP version 13
+# bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+# This version of µWS is not compatible with your Node.js build:
+# Error: Cannot find module '../binaries/uws_darwin_arm64_127.node'
+# Require stack:
+# - ./node_modules/ganache/node_modules/@trufflesuite/uws-js-unofficial/src/uws.js
+# - ./node_modules/ganache/dist/node/core.js
+# - ./tests/support.cjs
+# - ./tests/calibpass.test.cjs
+# Falling back to a NodeJS implementation; performance may be degraded.
+# Subtest: T01 Constructor roles and empty collection
+ok 1 - T01 Constructor roles and empty collection
+  ---
+  duration_ms: 303.08575
+  type: 'test'
+  ...
+# Subtest: T02 Reject zero admin
+ok 2 - T02 Reject zero admin
+  ---
+  duration_ms: 113.354958
+  type: 'test'
+  ...
+# Subtest: T03 Interface detection
+ok 3 - T03 Interface detection
+  ---
+  duration_ms: 121.721875
+  type: 'test'
+  ...
+# Subtest: T04 Admin grants and revokes issuer role
+ok 4 - T04 Admin grants and revokes issuer role
+  ---
+  duration_ms: 137.074083
+  type: 'test'
+  ...
+# Subtest: T05 Reject unauthorized role changes
+ok 5 - T05 Reject unauthorized role changes
+  ---
+  duration_ms: 260.552875
+  type: 'test'
+  ...
+# Subtest: T06 Reject role grant to zero address
+ok 6 - T06 Reject role grant to zero address
+  ---
+  duration_ms: 172.108916
+  type: 'test'
+  ...
+# Subtest: T07 Issue certificate and inspect exact state
+ok 7 - T07 Issue certificate and inspect exact state
+  ---
+  duration_ms: 249.354791
+  type: 'test'
+  ...
+# Subtest: T08 Mint event arguments and indexed topics
+ok 8 - T08 Mint event arguments and indexed topics
+  ---
+  duration_ms: 219.76125
+  type: 'test'
+  ...
+# Subtest: T09 Reject issuance by outsider and unprivileged admin
+ok 9 - T09 Reject issuance by outsider and unprivileged admin
+  ---
+  duration_ms: 258.465875
+  type: 'test'
+  ...
+# Subtest: T10 Reject zero recipient
+ok 10 - T10 Reject zero recipient
+  ---
+  duration_ms: 174.495542
+  type: 'test'
+  ...
+# Subtest: T11 Reject contract itself
+ok 11 - T11 Reject contract itself
+  ---
+  duration_ms: 169.165959
+  type: 'test'
+  ...
+# Subtest: T12 Reject zero equipment or report hash
+ok 12 - T12 Reject zero equipment or report hash
+  ---
+  duration_ms: 250.173917
+  type: 'test'
+  ...
+# Subtest: T13 Reject expiry at or before current time
+ok 13 - T13 Reject expiry at or before current time
+  ---
+  duration_ms: 349.336041
+  type: 'test'
+  ...
+# Subtest: T14 Minimum future expiry
+ok 14 - T14 Minimum future expiry
+  ---
+  duration_ms: 226.688834
+  type: 'test'
+  ...
+# Subtest: T15 Maximum uint256 expiry
+ok 15 - T15 Maximum uint256 expiry
+  ---
+  duration_ms: 218.727875
+  type: 'test'
+  ...
+# Subtest: T16 Duplicate evidence cannot be reminted to another recipient or expiry
+ok 16 - T16 Duplicate evidence cannot be reminted to another recipient or expiry
+  ---
+  duration_ms: 328.960583
+  type: 'test'
+  ...
+# Subtest: T17 Different report creates a new certificate
+ok 17 - T17 Different report creates a new certificate
+  ---
+  duration_ms: 354.782334
+  type: 'test'
+  ...
+# Subtest: T18 Different equipment or issuer has an independent key
+ok 18 - T18 Different equipment or issuer has an independent key
+  ---
+  duration_ms: 491.785917
+  type: 'test'
+  ...
+# Subtest: T19 Matching evidence verifies; either mismatch fails
+ok 19 - T19 Matching evidence verifies; either mismatch fails
+  ---
+  duration_ms: 242.738916
+  type: 'test'
+  ...
+# Subtest: T20 Reject unknown IDs in every certificate query
+ok 20 - T20 Reject unknown IDs in every certificate query
+  ---
+  duration_ms: 1376.970041
+  type: 'test'
+  ...
+# Subtest: T21 Computed expiry at deadline -1
+ok 21 - T21 Computed expiry at deadline -1
+  ---
+  duration_ms: 243.147375
+  type: 'test'
+  ...
+# Subtest: T22 Computed expiry at deadline 0
+ok 22 - T22 Computed expiry at deadline 0
+  ---
+  duration_ms: 244.700416
+  type: 'test'
+  ...
+# Subtest: T23 Computed expiry at deadline 1
+ok 23 - T23 Computed expiry at deadline 1
+  ---
+  duration_ms: 243.824375
+  type: 'test'
+  ...
+# Subtest: T24 Original issuer revokes once
+ok 24 - T24 Original issuer revokes once
+  ---
+  duration_ms: 295.332958
+  type: 'test'
+  ...
+# Subtest: T25 Admin emergency revocation
+ok 25 - T25 Admin emergency revocation
+  ---
+  duration_ms: 476.791166
+  type: 'test'
+  ...
+# Subtest: T26 Reject revocation by another issuer, lab or outsider
+ok 26 - T26 Reject revocation by another issuer, lab or outsider
+  ---
+  duration_ms: 582.017833
+  type: 'test'
+  ...
+# Subtest: T27 Reject repeated revocation
+ok 27 - T27 Reject repeated revocation
+  ---
+  duration_ms: 479.120167
+  type: 'test'
+  ...
+# Subtest: T28 Issuer removal preserves history and blocks issuance/revocation
+ok 28 - T28 Issuer removal preserves history and blocks issuance/revocation
+  ---
+  duration_ms: 507.816708
+  type: 'test'
+  ...
+# Subtest: T29 Revocation precedence and revocation after expiry
+ok 29 - T29 Revocation precedence and revocation after expiry
+  ---
+  duration_ms: 289.277458
+  type: 'test'
+  ...
+# Subtest: T30 Duplicate key persists after expiry and revocation
+ok 30 - T30 Duplicate key persists after expiry and revocation
+  ---
+  duration_ms: 491.058292
+  type: 'test'
+  ...
+# Subtest: T31 Reject transferFrom
+ok 31 - T31 Reject transferFrom
+  ---
+  duration_ms: 321.67
+  type: 'test'
+  ...
+# Subtest: T32 Reject safeTransferFrom(address,address,uint256)
+ok 32 - T32 Reject safeTransferFrom(address,address,uint256)
+  ---
+  duration_ms: 323.357458
+  type: 'test'
+  ...
+# Subtest: T33 Reject safeTransferFrom(address,address,uint256,bytes)
+ok 33 - T33 Reject safeTransferFrom(address,address,uint256,bytes)
+  ---
+  duration_ms: 327.588667
+  type: 'test'
+  ...
+# Subtest: T34 Per-token approval cannot bypass locking
+ok 34 - T34 Per-token approval cannot bypass locking
+  ---
+  duration_ms: 345.532125
+  type: 'test'
+  ...
+# Subtest: T35 Operator approval cannot bypass locking
+ok 35 - T35 Operator approval cannot bypass locking
+  ---
+  duration_ms: 334.083417
+  type: 'test'
+  ...
+# Subtest: T36 Locked for self-transfers, burns and terminal states
+ok 36 - T36 Locked for self-transfers, burns and terminal states
+  ---
+  duration_ms: 689.9235
+  type: 'test'
+  ...
+# Subtest: T37 Safe-mint callback sees complete state
+ok 37 - T37 Safe-mint callback sees complete state
+  ---
+  duration_ms: 371.723166
+  type: 'test'
+  ...
+# Subtest: T38 Reject receiver without ERC721Receiver
+ok 38 - T38 Reject receiver without ERC721Receiver
+  ---
+  duration_ms: 212.765375
+  type: 'test'
+  ...
+# Subtest: T39 Rejected safe mint can be retried with the same evidence
+ok 39 - T39 Rejected safe mint can be retried with the same evidence
+  ---
+  duration_ms: 500.257667
+  type: 'test'
+  ...
+# Subtest: T40 Authorized receiver cannot reenter issue or revoke
+ok 40 - T40 Authorized receiver cannot reenter issue or revoke
+  ---
+  duration_ms: 467.381125
+  type: 'test'
+  ...
+# Subtest: T41 Bubbled callback failure rolls back every mint effect
+ok 41 - T41 Bubbled callback failure rolls back every mint effect
+  ---
+  duration_ms: 327.820125
+  type: 'test'
+  ...
+# Subtest: T42 Ordinary Ether and payable issue are rejected
+ok 42 - T42 Ordinary Ether and payable issue are rejected
+  ---
+  duration_ms: 134.847375
+  type: 'test'
+  ...
+# Subtest: T43 Issuer voluntarily renounces role and can be reauthorized
+ok 43 - T43 Issuer voluntarily renounces role and can be reauthorized
+  ---
+  duration_ms: 423.394708
+  type: 'test'
+  ...
+# Subtest: T44 Unknown revocation and transfer cannot create records
+ok 44 - T44 Unknown revocation and transfer cannot create records
+  ---
+  duration_ms: 248.911792
+  type: 'test'
+  ...
+# Subtest: T45 Multiple issuers and certificates remain isolated
+ok 45 - T45 Multiple issuers and certificates remain isolated
+  ---
+  duration_ms: 424.809167
+  type: 'test'
+  ...
+# Subtest: T46 Canonical equipment normalization
+ok 46 - T46 Canonical equipment normalization
+  ---
+  duration_ms: 83.786458
+  type: 'test'
+  ...
+# Subtest: T47 Reject ambiguous equipment identifiers
+ok 47 - T47 Reject ambiguous equipment identifiers
+  ---
+  duration_ms: 84.540334
+  type: 'test'
+  ...
+# Subtest: T48 Equipment identifier length boundary
+ok 48 - T48 Equipment identifier length boundary
+  ---
+  duration_ms: 82.171375
+  type: 'test'
+  ...
+# Subtest: T49 Exact raw report bytes are hashed with SHA-256
+ok 49 - T49 Exact raw report bytes are hashed with SHA-256
+  ---
+  duration_ms: 82.708458
+  type: 'test'
+  ...
+# Subtest: T50 Deployment helper serves only public allowlisted files
+ok 50 - T50 Deployment helper serves only public allowlisted files
+  ---
+  duration_ms: 101.933459
+  type: 'test'
+  ...
+# Subtest: T51 Public evidence rejects local chain IDs
+ok 51 - T51 Public evidence rejects local chain IDs
+  ---
+  duration_ms: 93.040708
+  type: 'test'
+  ...
+# Subtest: T52 Chain ID alone cannot mislabel a local chain as Sepolia
+ok 52 - T52 Chain ID alone cannot mislabel a local chain as Sepolia
+  ---
+  duration_ms: 81.068334
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17245.515833

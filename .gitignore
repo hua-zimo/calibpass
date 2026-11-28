@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+.env*
+!.env.example
+*.log
+.DS_Store
+output/
+
+# Keep coursework report files out of the experiment repository.
+/report/
+/report.pdf
+/*.tex
